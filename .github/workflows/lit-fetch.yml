@@ -1,4 +1,4 @@
-name: Inspect LIT challenge transport data
+name: Scan historical LIT author code
 
 on:
   push:
@@ -10,47 +10,52 @@ permissions:
   contents: write
 
 jobs:
-  inspect:
+  scan:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract transport keys and target object
+      - name: Clone and scan public LIT repositories
         shell: bash
         run: |
-          python - <<'PY'
-          import json, re
-          with open('lit_auth_summary.json', encoding='utf-8') as f:
-              d = json.load(f)
+          cat > /tmp/scan.py <<'PY'
+          import json, os, pathlib, re, subprocess
 
-          raw = d.get('challenge_data', {}).get('raw_text', '')
-          out = {'raw_length': len(raw), 'raw_prefix': raw[:2000], 'raw_suffix': raw[-2000:]}
-          try:
-              parsed = json.loads(raw)
-              out['top_type'] = type(parsed).__name__
-              def walk(v, path='$'):
-                  rows=[]
-                  if isinstance(v, dict):
-                      rows.append({'path':path,'keys':list(v.keys())})
-                      for k,x in v.items(): rows += walk(x, path+'.'+str(k))
-                  elif isinstance(v, list):
-                      rows.append({'path':path,'list_len':len(v)})
-                      for i,x in enumerate(v): rows += walk(x, path+f'[{i}]')
-                  elif isinstance(v, str) and ('extremely original' in v.lower() or 'oyO+UrMX' in v):
-                      rows.append({'path':path,'target_string':v})
-                  return rows
-              out['structure'] = walk(parsed)
-              out['parsed'] = parsed
-          except Exception as e:
-              out['parse_error'] = repr(e)
-
-          with open('lit_transport.json','w',encoding='utf-8') as f:
+          root = pathlib.Path('/tmp/lit-history')
+          root.mkdir(exist_ok=True)
+          repos = [f'https://github.com/LexMACS/LIT-CTF-{y}.git' for y in range(2021, 2026)]
+          out = {'repos': {}, 'author_matches': [], 'crypto_random_matches': []}
+          for url in repos:
+              name = url.rsplit('/',1)[-1][:-4]
+              dest = root/name
+              p = subprocess.run(['git','clone','--depth','1',url,str(dest)],capture_output=True,text=True)
+              out['repos'][name] = {'returncode':p.returncode,'stderr':p.stderr[-1000:]}
+              if p.returncode:
+                  continue
+              for path in dest.rglob('*'):
+                  if not path.is_file() or '.git' in path.parts or path.stat().st_size > 2_000_000:
+                      continue
+                  try: text = path.read_text(errors='replace')
+                  except Exception: continue
+                  rel = f'{name}/{path.relative_to(dest)}'
+                  low = text.lower()
+                  if 'joshadoodle' in low or 'joshua liu' in low:
+                      out['author_matches'].append({'path':rel,'content':text[:50000]})
+                  if any(k in low for k in ['random.seed','randint(','randrange(','getrandbits','randbytes','srand(','mt19937','random_device','xor']) and ('crypto' in rel.lower() or 'chall' in rel.lower()):
+                      lines=[]
+                      for i,line in enumerate(text.splitlines(),1):
+                          if any(k in line.lower() for k in ['random.seed','randint(','randrange(','getrandbits','randbytes','srand(','mt19937','random_device','xor']):
+                              lines.append(f'{i}: {line}')
+                      if lines:
+                          out['crypto_random_matches'].append({'path':rel,'matches':lines[:100]})
+          with open('lit_author_history.json','w',encoding='utf-8') as f:
               json.dump(out,f,indent=2,ensure_ascii=False)
           PY
-      - name: Commit result
+          python /tmp/scan.py
+      - name: Commit scan
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add lit_transport.json
-          git commit -m "Inspect challenge transport data"
+          git add lit_author_history.json
+          git commit -m "Scan historical LIT author code"
           git push
