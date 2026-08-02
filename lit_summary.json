@@ -1,0 +1,484 @@
+{
+  "register_get": {
+    "status": 200,
+    "url": "https://lit.lhsmathcs.org/register",
+    "history": [],
+    "content_type": "text/html",
+    "headers": {
+      "Content-Type": "text/html",
+      "Server": "cloudflare",
+      "x-sveltekit-page": "true"
+    },
+    "visible_text": "LIT - Register\nRules\nAbout\nStandard Round\nCTF\nArchive\nToggle theme\nLog in\nSign up\n/register\nRegister\nAlready have an account?\nLog in\nTeam name\n1 <= teamname.length && teamname.length <= 64\nPassword\n8 <= password.length && password.length < 256\nRegister\nLexington Informatics Tournament\nResources\nRules\nArchive\nFollow us\nGithub\nDiscord\nÂ© 2025-2026 LITâ¢. All Rights Reserved.\nDiscord community\nGitHub account",
+    "forms": [
+      {
+        "action": null,
+        "method": "POST",
+        "text": "Team name 1 <= teamname.length && teamname.length <= 64 Password 8 <= password.length && password.length < 256 Register",
+        "fields": [
+          {
+            "tag": "input",
+            "name": "username",
+            "type": "text",
+            "value": null,
+            "placeholder": "Team name"
+          },
+          {
+            "tag": "input",
+            "name": "password",
+            "type": "password",
+            "value": null,
+            "placeholder": "Password"
+          },
+          {
+            "tag": "button",
+            "name": null,
+            "type": "submit",
+            "value": null,
+            "placeholder": null
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "text": "",
+        "href": "/"
+      },
+      {
+        "text": "Rules",
+        "href": "/rules"
+      },
+      {
+        "text": "About",
+        "href": "/about"
+      },
+      {
+        "text": "Standard Round",
+        "href": "/standard"
+      },
+      {
+        "text": "Archive",
+        "href": "/archive"
+      },
+      {
+        "text": "Log in",
+        "href": "/login"
+      },
+      {
+        "text": "Sign up",
+        "href": "/register"
+      },
+      {
+        "text": "Log in",
+        "href": "/login"
+      },
+      {
+        "text": "Lexington Informatics Tournament",
+        "href": "/"
+      },
+      {
+        "text": "Rules",
+        "href": "/rules"
+      },
+      {
+        "text": "Archive",
+        "href": "/archive"
+      },
+      {
+        "text": "Github",
+        "href": "https://github.com/LexMACS"
+      },
+      {
+        "text": "Discord",
+        "href": "https://discord.gg/k6yzFdZ"
+      },
+      {
+        "text": "Discord community",
+        "href": "https://discord.gg/k6yzFdZ"
+      },
+      {
+        "text": "GitHub account",
+        "href": "https://github.com/LexMACS"
+      }
+    ],
+    "scripts": [
+      {
+        "src": null,
+        "type": null,
+        "text": "(function setInitialMode() {\n  const elem = document.documentElement, mode2 = localStorage.getItem(\"mode\") || \"system\", light = mode2 === \"light\" || mode2 === \"system\" && window.matchMedia(\"(prefers-color-scheme: light)\").matches;\n  elem.classList[light ? \"remove\" : \"add\"](\"dark\");\n  elem.style.colorScheme = light ? \"light\" : \"dark\";\n  localStorage.setItem(\"mode\", mode2);\n})();"
+      },
+      {
+        "src": null,
+        "type": null,
+        "text": "\n\t\t\t\t{\n\t\t\t\t\t__sveltekit_kxdoj4 = {\n\t\t\t\t\t\tbase: new URL(\".\", location).pathname.slice(0, -1),\n\t\t\t\t\t\tenv: {\"PUBLIC_CTF_INSTANCER_IP\":\"34.44.129.8\"}\n\t\t\t\t\t};\n\n\t\t\t\t\tconst element = document.currentScript.parentElement;\n\n\t\t\t\t\tconst data = [{\"type\":\"data\",\"data\":{loggedIn:false},\"uses\":{}},{\"type\":\"data\",\"data\":{},\"uses\":{}}];\n\n\t\t\t\t\tPromise.all([\n\t\t\t\t\t\timport(\"./_app/immutable/entry/start.6ca85c88.js\"),\n\t\t\t\t\t\timport(\"./_app/immutable/entry/app.a4275d8a.js\")\n\t\t\t\t\t]).then(([kit, app]) => {\n\t\t\t\t\t\tkit.start(app, element, {\n\t\t\t\t\t\t\tnode_ids: [0, 33],\n\t\t\t\t\t\t\tdata,\n\t\t\t\t\t\t\tform: null,\n\t\t\t\t\t\t\terror: null\n\t\t\t\t\t\t});\n\t\t\t\t\t});\n\t\t\t\t}\n\t\t\t"
+      }
+    ]
+  },
+  "forms": [
+    {
+      "action": null,
+      "method": "POST",
+      "inputs": [
+        {
+          "name": "username",
+          "type": "text",
+          "value": null,
+          "placeholder": "Team name"
+        },
+        {
+          "name": "password",
+          "type": "password",
+          "value": null,
+          "placeholder": "Password"
+        },
+        {
+          "name": null,
+          "type": "submit",
+          "value": null,
+          "placeholder": null
+        }
+      ]
+    }
+  ],
+  "register_post": {
+    "status": 403,
+    "url": "https://lit.lhsmathcs.org/register",
+    "history": [],
+    "content_type": null,
+    "headers": {
+      "Server": "cloudflare"
+    },
+    "raw_text": "Cross-site POST form submissions are forbidden"
+  },
+  "registration": {
+    "username": "plasmafd0b4ad456aa",
+    "submitted_action": "https://lit.lhsmathcs.org/register",
+    "submitted_field_names": [
+      "password",
+      "username"
+    ],
+    "cookie_names": []
+  },
+  "login_post": {
+    "status": 403,
+    "url": "https://lit.lhsmathcs.org/login",
+    "history": [],
+    "content_type": null,
+    "headers": {
+      "Server": "cloudflare"
+    },
+    "raw_text": "Cross-site POST form submissions are forbidden"
+  },
+  "get_ctf__challenges": {
+    "status": 200,
+    "url": "https://lit.lhsmathcs.org/login",
+    "history": [
+      {
+        "status": 302,
+        "url": "https://lit.lhsmathcs.org/ctf/challenges",
+        "location": "/login"
+      }
+    ],
+    "content_type": "text/html",
+    "headers": {
+      "Content-Type": "text/html",
+      "Server": "cloudflare",
+      "x-sveltekit-page": "true"
+    },
+    "visible_text": "LIT - Login\nRules\nAbout\nStandard Round\nCTF\nArchive\nToggle theme\nLog in\nSign up\n/login\nLogin\nNeed an account?\nRegister\nTeam name\nPassword\nLog in\nLexington Informatics Tournament\nResources\nRules\nArchive\nFollow us\nGithub\nDiscord\nÂ© 2025-2026 LITâ¢. All Rights Reserved.\nDiscord community\nGitHub account",
+    "forms": [
+      {
+        "action": null,
+        "method": "POST",
+        "text": "Team name Password Log in",
+        "fields": [
+          {
+            "tag": "input",
+            "name": "username",
+            "type": "text",
+            "value": null,
+            "placeholder": "Team name"
+          },
+          {
+            "tag": "input",
+            "name": "password",
+            "type": "password",
+            "value": null,
+            "placeholder": "Password"
+          },
+          {
+            "tag": "button",
+            "name": null,
+            "type": "submit",
+            "value": null,
+            "placeholder": null
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "text": "",
+        "href": "/"
+      },
+      {
+        "text": "Rules",
+        "href": "/rules"
+      },
+      {
+        "text": "About",
+        "href": "/about"
+      },
+      {
+        "text": "Standard Round",
+        "href": "/standard"
+      },
+      {
+        "text": "Archive",
+        "href": "/archive"
+      },
+      {
+        "text": "Log in",
+        "href": "/login"
+      },
+      {
+        "text": "Sign up",
+        "href": "/register"
+      },
+      {
+        "text": "Register",
+        "href": "/register"
+      },
+      {
+        "text": "Lexington Informatics Tournament",
+        "href": "/"
+      },
+      {
+        "text": "Rules",
+        "href": "/rules"
+      },
+      {
+        "text": "Archive",
+        "href": "/archive"
+      },
+      {
+        "text": "Github",
+        "href": "https://github.com/LexMACS"
+      },
+      {
+        "text": "Discord",
+        "href": "https://discord.gg/k6yzFdZ"
+      },
+      {
+        "text": "Discord community",
+        "href": "https://discord.gg/k6yzFdZ"
+      },
+      {
+        "text": "GitHub account",
+        "href": "https://github.com/LexMACS"
+      }
+    ],
+    "scripts": [
+      {
+        "src": null,
+        "type": null,
+        "text": "(function setInitialMode() {\n  const elem = document.documentElement, mode2 = localStorage.getItem(\"mode\") || \"system\", light = mode2 === \"light\" || mode2 === \"system\" && window.matchMedia(\"(prefers-color-scheme: light)\").matches;\n  elem.classList[light ? \"remove\" : \"add\"](\"dark\");\n  elem.style.colorScheme = light ? \"light\" : \"dark\";\n  localStorage.setItem(\"mode\", mode2);\n})();"
+      },
+      {
+        "src": null,
+        "type": null,
+        "text": "\n\t\t\t\t{\n\t\t\t\t\t__sveltekit_kxdoj4 = {\n\t\t\t\t\t\tbase: new URL(\".\", location).pathname.slice(0, -1),\n\t\t\t\t\t\tenv: {\"PUBLIC_CTF_INSTANCER_IP\":\"34.44.129.8\"}\n\t\t\t\t\t};\n\n\t\t\t\t\tconst element = document.currentScript.parentElement;\n\n\t\t\t\t\tconst data = [{\"type\":\"data\",\"data\":{loggedIn:false},\"uses\":{}},{\"type\":\"data\",\"data\":{},\"uses\":{}}];\n\n\t\t\t\t\tPromise.all([\n\t\t\t\t\t\timport(\"./_app/immutable/entry/start.6ca85c88.js\"),\n\t\t\t\t\t\timport(\"./_app/immutable/entry/app.a4275d8a.js\")\n\t\t\t\t\t]).then(([kit, app]) => {\n\t\t\t\t\t\tkit.start(app, element, {\n\t\t\t\t\t\t\tnode_ids: [0, 30],\n\t\t\t\t\t\t\tdata,\n\t\t\t\t\t\t\tform: null,\n\t\t\t\t\t\t\terror: null\n\t\t\t\t\t\t});\n\t\t\t\t\t});\n\t\t\t\t}\n\t\t\t"
+      }
+    ]
+  },
+  "get_ctf__solves__4": {
+    "status": 200,
+    "url": "https://lit.lhsmathcs.org/ctf/solves/4",
+    "history": [],
+    "content_type": "text/html",
+    "headers": {
+      "Content-Type": "text/html",
+      "Server": "cloudflare",
+      "x-sveltekit-page": "true"
+    },
+    "visible_text": "Rules\nAbout\nStandard Round\nCTF\nArchive\nToggle theme\nLog in\nSign up\n/ctf/solves/4\ncrypto/extremely original\n\t\t(278 pts)\n21 solves\nTeam\nTimestamp\ndcua\n15 hours ago\nH-T8\n14 hours ago\nNghaiz\n13 hours ago\n0xfun\n12 hours ago\nteamh4c\n12 hours ago\nInfosecPTIT\n12 hours ago\nCS Team - Inatel\n11 hours ago\nGutsy Glitch Greppers\n10 hours ago\nTeam Wargaye\n8 hours ago\nhello word\n8 hours ago\nDunderpatrullen\n8 hours ago\nW4llz\n8 hours ago\nCodependence\n6 hours ago\nAutoCTFerð¤\n6 hours ago\nhello world has been taken\n3 hours ago\nkrauq\n2 hours ago\nCTF.mn\nan hour ago\nMeowSec\nan hour ago\nmilworms\n37 minutes ago\njaejun835\n31 minutes ago\nMintyFresh\n24 minutes ago\nLexington Informatics Tournament\nResources\nRules\nArchive\nFollow us\nGithub\nDiscord\nÂ© 2025-2026 LITâ¢. All Rights Reserved.\nDiscord community\nGitHub account",
+    "forms": [],
+    "links": [
+      {
+        "text": "",
+        "href": "/"
+      },
+      {
+        "text": "Rules",
+        "href": "/rules"
+      },
+      {
+        "text": "About",
+        "href": "/about"
+      },
+      {
+        "text": "Standard Round",
+        "href": "/standard"
+      },
+      {
+        "text": "Archive",
+        "href": "/archive"
+      },
+      {
+        "text": "Log in",
+        "href": "/login"
+      },
+      {
+        "text": "Sign up",
+        "href": "/register"
+      },
+      {
+        "text": "Lexington Informatics Tournament",
+        "href": "/"
+      },
+      {
+        "text": "Rules",
+        "href": "/rules"
+      },
+      {
+        "text": "Archive",
+        "href": "/archive"
+      },
+      {
+        "text": "Github",
+        "href": "https://github.com/LexMACS"
+      },
+      {
+        "text": "Discord",
+        "href": "https://discord.gg/k6yzFdZ"
+      },
+      {
+        "text": "Discord community",
+        "href": "https://discord.gg/k6yzFdZ"
+      },
+      {
+        "text": "GitHub account",
+        "href": "https://github.com/LexMACS"
+      }
+    ],
+    "scripts": [
+      {
+        "src": null,
+        "type": null,
+        "text": "(function setInitialMode() {\n  const elem = document.documentElement, mode2 = localStorage.getItem(\"mode\") || \"system\", light = mode2 === \"light\" || mode2 === \"system\" && window.matchMedia(\"(prefers-color-scheme: light)\").matches;\n  elem.classList[light ? \"remove\" : \"add\"](\"dark\");\n  elem.style.colorScheme = light ? \"light\" : \"dark\";\n  localStorage.setItem(\"mode\", mode2);\n})();"
+      },
+      {
+        "src": null,
+        "type": null,
+        "text": "\n\t\t\t\t{\n\t\t\t\t\t__sveltekit_kxdoj4 = {\n\t\t\t\t\t\tbase: new URL(\"../..\", location).pathname.slice(0, -1),\n\t\t\t\t\t\tenv: {\"PUBLIC_CTF_INSTANCER_IP\":\"34.44.129.8\"}\n\t\t\t\t\t};\n\n\t\t\t\t\tconst element = document.currentScript.parentElement;\n\n\t\t\t\t\tconst data = [{\"type\":\"data\",\"data\":{loggedIn:false},\"uses\":{}},{\"type\":\"data\",\"data\":{solves:[{createdAt:new Date(1785598429887),user:{username:\"dcua\"}},{createdAt:new Date(1785599897567),user:{username:\"H-T8\"}},{createdAt:new Date(1785606128382),user:{username:\"Nghaiz\"}},{createdAt:new Date(1785607419073),user:{username:\"0xfun\"}},{createdAt:new Date(1785608502972),user:{username:\"teamh4c\"}},{createdAt:new Date(1785609574738),user:{username:\"InfosecPTIT\"}},{createdAt:new Date(1785613113584),user:{username:\"CS Team - Inatel\"}},{createdAt:new Date(1785614255859),user:{username:\"Gutsy Glitch Greppers\"}},{createdAt:new Date(1785621377388),user:{username:\"Team Wargaye\"}},{createdAt:new Date(1785622819198),user:{username:\"hello word \"}},{createdAt:new Date(1785622881918),user:{username:\"Dunderpatrullen\"}},{createdAt:new Date(1785623348180),user:{username:\"W4llz\"}},{createdAt:new Date(1785628215666),user:{username:\"Codependence\"}},{createdAt:new Date(1785631137261),user:{username:\"AutoCTFerð¤\"}},{createdAt:new Date(1785641373310),user:{username:\"hello world has been taken\"}},{createdAt:new Date(1785643409788),user:{username:\"krauq\"}},{createdAt:new Date(1785646868588),user:{username:\"CTF.mn\"}},{createdAt:new Date(1785647513262),user:{username:\"MeowSec\"}},{createdAt:new Date(1785649073446),user:{username:\"milworms\"}},{createdAt:new Date(1785649416850),user:{username:\"jaejun835\"}},{createdAt:new Date(1785649840572),user:{username:\"MintyFresh\"}}],challengeName:\"extremely original\",challengePoints:500,challengeCategory:\"crypto\"},\"uses\":{\"params\":[\"id\"]}}];\n\n\t\t\t\t\tPromise.all([\n\t\t\t\t\t\timport(\"../../_app/immutable/entry/start.6ca85c88.js\"),\n\t\t\t\t\t\timport(\"../../_app/immutable/entry/app.a4275d8a.js\")\n\t\t\t\t\t]).then(([kit, app]) => {\n\t\t\t\t\t\tkit.start(app, element, {\n\t\t\t\t\t\t\tnode_ids: [0, 29],\n\t\t\t\t\t\t\tdata,\n\t\t\t\t\t\t\tform: null,\n\t\t\t\t\t\t\terror: null\n\t\t\t\t\t\t});\n\t\t\t\t\t});\n\t\t\t\t}\n\t\t\t"
+      }
+    ]
+  },
+  "get_ctf__challenges____data_json": {
+    "status": 200,
+    "url": "https://lit.lhsmathcs.org/ctf/challenges/__data.json",
+    "history": [],
+    "content_type": "application/json",
+    "headers": {
+      "Content-Type": "application/json",
+      "Server": "cloudflare"
+    },
+    "raw_text": "{\"type\":\"redirect\",\"location\":\"/login\"}"
+  },
+  "get_ctf__solves__4____data_json": {
+    "status": 200,
+    "url": "https://lit.lhsmathcs.org/ctf/solves/4/__data.json",
+    "history": [],
+    "content_type": "application/json",
+    "headers": {
+      "Content-Type": "application/json",
+      "Server": "cloudflare"
+    },
+    "raw_text": "{\"type\":\"data\",\"nodes\":[{\"type\":\"data\",\"data\":[{\"loggedIn\":1},false],\"uses\":{}},{\"type\":\"data\",\"data\":[{\"solves\":1,\"challengeName\":86,\"challengePoints\":87,\"challengeCategory\":88},[2,6,10,14,18,22,26,30,34,38,42,46,50,54,58,62,66,70,74,78,82],{\"createdAt\":3,\"user\":4},[\"Date\",\"2026-08-01T15:33:49.887Z\"],{\"username\":5},\"dcua\",{\"createdAt\":7,\"user\":8},[\"Date\",\"2026-08-01T15:58:17.567Z\"],{\"username\":9},\"H-T8\",{\"createdAt\":11,\"user\":12},[\"Date\",\"2026-08-01T17:42:08.382Z\"],{\"username\":13},\"Nghaiz\",{\"createdAt\":15,\"user\":16},[\"Date\",\"2026-08-01T18:03:39.073Z\"],{\"username\":17},\"0xfun\",{\"createdAt\":19,\"user\":20},[\"Date\",\"2026-08-01T18:21:42.972Z\"],{\"username\":21},\"teamh4c\",{\"createdAt\":23,\"user\":24},[\"Date\",\"2026-08-01T18:39:34.738Z\"],{\"username\":25},\"InfosecPTIT\",{\"createdAt\":27,\"user\":28},[\"Date\",\"2026-08-01T19:38:33.584Z\"],{\"username\":29},\"CS Team - Inatel\",{\"createdAt\":31,\"user\":32},[\"Date\",\"2026-08-01T19:57:35.859Z\"],{\"username\":33},\"Gutsy Glitch Greppers\",{\"createdAt\":35,\"user\":36},[\"Date\",\"2026-08-01T21:56:17.388Z\"],{\"username\":37},\"Team Wargaye\",{\"createdAt\":39,\"user\":40},[\"Date\",\"2026-08-01T22:20:19.198Z\"],{\"username\":41},\"hello word \",{\"createdAt\":43,\"user\":44},[\"Date\",\"2026-08-01T22:21:21.918Z\"],{\"username\":45},\"Dunderpatrullen\",{\"createdAt\":47,\"user\":48},[\"Date\",\"2026-08-01T22:29:08.180Z\"],{\"username\":49},\"W4llz\",{\"createdAt\":51,\"user\":52},[\"Date\",\"2026-08-01T23:50:15.666Z\"],{\"username\":53},\"Codependence\",{\"createdAt\":55,\"user\":56},[\"Date\",\"2026-08-02T00:38:57.261Z\"],{\"username\":57},\"AutoCTFer🤖\",{\"createdAt\":59,\"user\":60},[\"Date\",\"2026-08-02T03:29:33.310Z\"],{\"username\":61},\"hello world has been taken\",{\"createdAt\":63,\"user\":64},[\"Date\",\"2026-08-02T04:03:29.788Z\"],{\"username\":65},\"krauq\",{\"createdAt\":67,\"user\":68},[\"Date\",\"2026-08-02T05:01:08.588Z\"],{\"username\":69},\"CTF.mn\",{\"createdAt\":71,\"user\":72},[\"Date\",\"2026-08-02T05:11:53.262Z\"],{\"username\":73},\"MeowSec\",{\"createdAt\":75,\"user\":76},[\"Date\",\"2026-08-02T05:37:53.446Z\"],{\"username\":77},\"milworms\",{\"createdAt\":79,\"user\":80},[\"Date\",\"2026-08-02T05:43:36.850Z\"],{\"username\":81},\"jaejun835\",{\"createdAt\":83,\"user\":84},[\"Date\",\"2026-08-02T05:50:40.572Z\"],{\"username\":85},\"MintyFresh\",\"extremely original\",500,\"crypto\"],\"uses\":{\"params\":[\"id\"]}}]}\n"
+  },
+  "get_ctf____data_json": {
+    "status": 200,
+    "url": "https://lit.lhsmathcs.org/ctf/__data.json",
+    "history": [],
+    "content_type": "application/json",
+    "headers": {
+      "Content-Type": "application/json",
+      "Server": "cloudflare"
+    },
+    "raw_text": "{\"type\":\"data\",\"nodes\":[{\"type\":\"data\",\"data\":[{\"loggedIn\":1},false],\"uses\":{}},{\"type\":\"data\",\"data\":[{\"startTime\":1},\"Aug 1, 2026 11:00-04:00\"],\"uses\":{}}]}\n"
+  },
+  "get_login____data_json": {
+    "status": 200,
+    "url": "https://lit.lhsmathcs.org/login/__data.json",
+    "history": [],
+    "content_type": "application/json",
+    "headers": {
+      "Content-Type": "application/json",
+      "Server": "cloudflare"
+    },
+    "raw_text": "{\"type\":\"data\",\"nodes\":[{\"type\":\"data\",\"data\":[{\"loggedIn\":1},false],\"uses\":{}},{\"type\":\"data\",\"data\":[{}],\"uses\":{}}]}\n"
+  },
+  "challenge_links": [
+    {
+      "text": "",
+      "href": "https://lit.lhsmathcs.org/"
+    },
+    {
+      "text": "Rules",
+      "href": "https://lit.lhsmathcs.org/rules"
+    },
+    {
+      "text": "About",
+      "href": "https://lit.lhsmathcs.org/about"
+    },
+    {
+      "text": "Standard Round",
+      "href": "https://lit.lhsmathcs.org/standard"
+    },
+    {
+      "text": "Archive",
+      "href": "https://lit.lhsmathcs.org/archive"
+    },
+    {
+      "text": "Log in",
+      "href": "https://lit.lhsmathcs.org/login"
+    },
+    {
+      "text": "Sign up",
+      "href": "https://lit.lhsmathcs.org/register"
+    },
+    {
+      "text": "Register",
+      "href": "https://lit.lhsmathcs.org/register"
+    },
+    {
+      "text": "Lexington Informatics Tournament",
+      "href": "https://lit.lhsmathcs.org/"
+    },
+    {
+      "text": "Rules",
+      "href": "https://lit.lhsmathcs.org/rules"
+    },
+    {
+      "text": "Archive",
+      "href": "https://lit.lhsmathcs.org/archive"
+    },
+    {
+      "text": "Github",
+      "href": "https://github.com/LexMACS"
+    },
+    {
+      "text": "Discord",
+      "href": "https://discord.gg/k6yzFdZ"
+    },
+    {
+      "text": "Discord community",
+      "href": "https://discord.gg/k6yzFdZ"
+    },
+    {
+      "text": "GitHub account",
+      "href": "https://github.com/LexMACS"
+    }
+  ]
+}
