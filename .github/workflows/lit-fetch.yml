@@ -1,4 +1,4 @@
-name: Extract LIT target form
+name: Extract minimal LIT target ID
 
 on:
   push:
@@ -14,37 +14,43 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract target metadata
+      - name: Extract target ID
         shell: bash
         run: |
           python - <<'PY'
-          import json
-
+          import json, re
           with open('lit_auth_summary.json', encoding='utf-8') as f:
-              data = json.load(f)
-
-          c = data.get('challenges', {})
+              d = json.load(f)
+          forms = d['challenges']['forms']
+          ids = []
+          for idx, form in enumerate(forms):
+              challenge_id = None
+              for field in form.get('fields', []):
+                  if field.get('name') == 'challengeId':
+                      challenge_id = field.get('value')
+              if challenge_id is not None:
+                  ids.append({'form_index': idx, 'challengeId': challenge_id})
+          ancestors = d.get('target_ancestors', [])
+          ancestor_ids = []
+          for idx, html in enumerate(ancestors):
+              vals = re.findall(r'name=["\']challengeId["\'][^>]*value=["\']([^"\']+)', html)
+              if not vals:
+                  vals = re.findall(r'value=["\']([^"\']+)["\'][^>]*name=["\']challengeId', html)
+              ancestor_ids.append({'ancestor_index': idx, 'challengeIds': vals, 'length': len(html)})
           out = {
-              'authenticated': data.get('authenticated'),
-              'registration': {
-                  'username': data.get('username'),
-                  'register_post': data.get('register_post'),
-              },
-              'forms_count': len(c.get('forms', [])),
-              'last_12_forms': c.get('forms', [])[-12:],
-              'scripts': c.get('scripts', []),
-              'target_ancestors': data.get('target_ancestors', []),
-              'challenge_data': data.get('challenge_data'),
-              'solves_4_data': data.get('solves_4_data'),
+              'challenge_form_ids_in_order': ids,
+              'last_challenge_form': ids[-1] if ids else None,
+              'target_ancestor_ids': ancestor_ids,
+              'target_first_ancestor': ancestors[0] if ancestors else None,
           }
-          with open('lit_target.json', 'w', encoding='utf-8') as f:
-              json.dump(out, f, indent=2, ensure_ascii=False)
+          with open('lit_target_min.json', 'w', encoding='utf-8') as f:
+              json.dump(out, f, indent=2)
           PY
-      - name: Commit target metadata
+      - name: Commit result
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add lit_target.json
-          git commit -m "Extract extremely original target metadata"
+          git add lit_target_min.json
+          git commit -m "Extract target challenge ID"
           git push
