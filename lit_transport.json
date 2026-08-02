@@ -1,0 +1,1303 @@
+{
+  "raw_length": 12120,
+  "raw_prefix": "{\"type\":\"data\",\"nodes\":[{\"type\":\"data\",\"data\":[{\"loggedIn\":1,\"name\":2,\"isAdmin\":3,\"standardStartTime\":4,\"standardProblems\":5},true,\"plasma1241a679fbd0429e\",false,null,[6,6,6,6,6,6,6,6],\"\"],\"uses\":{}},{\"type\":\"data\",\"data\":[{\"challenges\":1,\"solves\":203,\"teamId\":204,\"endTime\":205},[2,14,24,32,40,47,54,63,70,77,87,95,103,111,120,127,133,142,150,155,161,168,176,182,190,197],{\"id\":3,\"name\":4,\"category\":5,\"points\":6,\"author\":7,\"description\":8,\"downloads\":9,\"instance\":9,\"hints\":10,\"_count\":11,\"currentPoints\":13},13,\"introduction\",\"misc\",100,\"joshadoodle\",\"Were you paying attention?\",\"\",\"What happened at 10 AM ET on July 31st, 2026 and what message was sent at 11 AM ET on August 1st, 2026?\",{\"solves\":12},110,30,{\"id\":15,\"name\":16,\"category\":17,\"points\":18,\"author\":19,\"description\":20,\"downloads\":9,\"instance\":9,\"hints\":9,\"_count\":21,\"currentPoints\":23},15,\"my first ctf\",\"web\",500,\"halp\",\"Your classic beginner CTF problem\\u003Cbr>\\r\\n\\u003Ca href=\\\"http://136.115.87.65:31771/\\\">http://136.115.87.65:31771/\\u003C/a>\",{\"solves\":22},258,121,{\"id\":25,\"name\":26,\"category\":17,\"points\":18,\"author\":27,\"description\":28,\"downloads\":9,\"instance\":9,\"hints\":9,\"_count\":29,\"currentPoints\":31},19,\"cookie monster\",\"Bhavy\",\"om nom nom\\u003Cbr>\\r\\n\\u003Ca href=\\\"http://136.115.87.65:31775/\\\">http://136.115.87.65:31775/\\u003C/a>\",{\"solves\":30},233,123,{\"id\":33,\"name\":34,\"category\":35,\"points\":18,\"author\":7,\"description\":36,\"downloads\":9,\"instance\":9,\"hints\":9,\"_count\":37,\"currentPoints\":39},1,\"any secrets could instantly [be] imparted\",\"crypto\",\"Cody and Tiger have just had an argument, where Cody has shared Tiger's deepest, darkest secret. The following was one of their recorded interactions during their argument.\\u003Cbr>\\r\\n\\u003Cbr>\\r\\nTiger: Et tu, Brute?\\u003Cbr>\\r\\nCody: HEP?PBw=O?EE)fQh-qo)_0/o0n)casks]y.\\u003Cbr>\\r\\n\\u003Cbr>\\r\\nNote that the flag will be in the format LITCTF{...}.\",{\"solves\":38},231,124,{\"id\":41,\"name\":42,\"category\":35,\"points\":18,\"author\":43,\"description\":44,\"downloads",
+  "raw_suffix": "unt\":174,\"currentPoints\":175},24,\"greeter\",\"vyx7\",\"How's your day going?\\u003Cbr>\\r\\nconnect via \\u003Ccode>nc 136.115.87.65 31780\\u003C/code>\",\"https://drive.google.com/file/d/1g1nt01gIL_GqeEoMdI_7iADR_B9Q5aTr/view\",{\"solves\":94},141,{\"id\":177,\"name\":178,\"category\":5,\"points\":18,\"author\":7,\"description\":179,\"downloads\":9,\"instance\":9,\"hints\":9,\"_count\":180,\"currentPoints\":181},7,\"space radiation\",\"We've received this transmission from space. However, it seems that some radiation has altered the message! Help us recover the original, important message: 84ea cc57 4906 d24c cebd 93a2 3508 b04d 8b8f 8731 bc5a 0675 8a39 4143 b443 9ec3 030b b014 7066 5c34 2c18 b151 cb44 823d\",{\"solves\":39},143,{\"id\":183,\"name\":184,\"category\":80,\"points\":18,\"author\":123,\"description\":185,\"downloads\":186,\"instance\":9,\"hints\":9,\"_count\":187,\"currentPoints\":189},20,\"key\",\"because bread tastes better than key\\u003Cbr>\\r\\nconnect via \\u003Ccode>nc 136.115.87.65 31776\\u003C/code>\",\"https://drive.google.com/file/d/1uLWuzDJ8_z3qgi_QREJ0NrRIrWUJIQoZ/view\",{\"solves\":188},118,145,{\"id\":191,\"name\":192,\"category\":5,\"points\":18,\"author\":57,\"description\":193,\"downloads\":9,\"instance\":9,\"hints\":9,\"_count\":194,\"currentPoints\":196},8,\"youtube adventure\",\"My flag seems to have been scattered across Youtube! Can you find it and piece it together for me? Starting link: https://youtu.be/wKz32opINzo\",{\"solves\":195},53,192,{\"id\":198,\"name\":199,\"category\":35,\"points\":18,\"author\":7,\"description\":200,\"downloads\":9,\"instance\":9,\"hints\":9,\"_count\":201,\"currentPoints\":202},4,\"extremely original\",\"It seems that I have accidentally leaked my flag: oyO+UrMXccyqeo2W+WA5jZPVXNSAyYVwGt\\u003Cbr>\\r\\n\\u003Cbr>\\r\\nGood thing that my computer generated keys to encrypt my flag before releasing it to the public. The flag for this challenge will be \\\"LITCTF\\\" followed by a string of characters. Make sure to insert curly braces yourself: \\\"LITCTF{...}\\\".\",{\"solves\":78},278,[],\"wiy9of13zf64hcz\",\"Aug 3, 2026 11:00-04:00\"],\"uses\":{}}]}\n",
+  "top_type": "dict",
+  "structure": [
+    {
+      "path": "$",
+      "keys": [
+        "type",
+        "nodes"
+      ]
+    },
+    {
+      "path": "$.nodes",
+      "list_len": 2
+    },
+    {
+      "path": "$.nodes[0]",
+      "keys": [
+        "type",
+        "data",
+        "uses"
+      ]
+    },
+    {
+      "path": "$.nodes[0].data",
+      "list_len": 7
+    },
+    {
+      "path": "$.nodes[0].data[0]",
+      "keys": [
+        "loggedIn",
+        "name",
+        "isAdmin",
+        "standardStartTime",
+        "standardProblems"
+      ]
+    },
+    {
+      "path": "$.nodes[0].data[5]",
+      "list_len": 8
+    },
+    {
+      "path": "$.nodes[0].uses",
+      "keys": []
+    },
+    {
+      "path": "$.nodes[1]",
+      "keys": [
+        "type",
+        "data",
+        "uses"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data",
+      "list_len": 206
+    },
+    {
+      "path": "$.nodes[1].data[0]",
+      "keys": [
+        "challenges",
+        "solves",
+        "teamId",
+        "endTime"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[1]",
+      "list_len": 26
+    },
+    {
+      "path": "$.nodes[1].data[2]",
+      "keys": [
+        "id",
+        "name",
+        "category",
+        "points",
+        "author",
+        "description",
+        "downloads",
+        "instance",
+        "hints",
+        "_count",
+        "currentPoints"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[11]",
+      "keys": [
+        "solves"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[14]",
+      "keys": [
+        "id",
+        "name",
+        "category",
+        "points",
+        "author",
+        "description",
+        "downloads",
+        "instance",
+        "hints",
+        "_count",
+        "currentPoints"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[21]",
+      "keys": [
+        "solves"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[24]",
+      "keys": [
+        "id",
+        "name",
+        "category",
+        "points",
+        "author",
+        "description",
+        "downloads",
+        "instance",
+        "hints",
+        "_count",
+        "currentPoints"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[29]",
+      "keys": [
+        "solves"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[32]",
+      "keys": [
+        "id",
+        "name",
+        "category",
+        "points",
+        "author",
+        "description",
+        "downloads",
+        "instance",
+        "hints",
+        "_count",
+        "currentPoints"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[37]",
+      "keys": [
+        "solves"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[40]",
+      "keys": [
+        "id",
+        "name",
+        "category",
+        "points",
+        "author",
+        "description",
+        "downloads",
+        "instance",
+        "hints",
+        "_count",
+        "currentPoints"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[45]",
+      "keys": [
+        "solves"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[47]",
+      "keys": [
+        "id",
+        "name",
+        "category",
+        "points",
+        "author",
+        "description",
+        "downloads",
+        "instance",
+        "hints",
+        "_count",
+        "currentPoints"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[51]",
+      "keys": [
+        "solves"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[54]",
+      "keys": [
+        "id",
+        "name",
+        "category",
+        "points",
+        "author",
+        "description",
+        "downloads",
+        "instance",
+        "hints",
+        "_count",
+        "currentPoints"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[60]",
+      "keys": [
+        "solves"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[63]",
+      "keys": [
+        "id",
+        "name",
+        "category",
+        "points",
+        "author",
+        "description",
+        "downloads",
+        "instance",
+        "hints",
+        "_count",
+        "currentPoints"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[67]",
+      "keys": [
+        "solves"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[70]",
+      "keys": [
+        "id",
+        "name",
+        "category",
+        "points",
+        "author",
+        "description",
+        "downloads",
+        "instance",
+        "hints",
+        "_count",
+        "currentPoints"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[75]",
+      "keys": [
+        "solves"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[77]",
+      "keys": [
+        "id",
+        "name",
+        "category",
+        "points",
+        "author",
+        "description",
+        "downloads",
+        "instance",
+        "hints",
+        "_count",
+        "currentPoints"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[84]",
+      "keys": [
+        "solves"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[87]",
+      "keys": [
+        "id",
+        "name",
+        "category",
+        "points",
+        "author",
+        "description",
+        "downloads",
+        "instance",
+        "hints",
+        "_count",
+        "currentPoints"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[92]",
+      "keys": [
+        "solves"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[95]",
+      "keys": [
+        "id",
+        "name",
+        "category",
+        "points",
+        "author",
+        "description",
+        "downloads",
+        "instance",
+        "hints",
+        "_count",
+        "currentPoints"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[100]",
+      "keys": [
+        "solves"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[103]",
+      "keys": [
+        "id",
+        "name",
+        "category",
+        "points",
+        "author",
+        "description",
+        "downloads",
+        "instance",
+        "hints",
+        "_count",
+        "currentPoints"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[109]",
+      "keys": [
+        "solves"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[111]",
+      "keys": [
+        "id",
+        "name",
+        "category",
+        "points",
+        "author",
+        "description",
+        "downloads",
+        "instance",
+        "hints",
+        "_count",
+        "currentPoints"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[117]",
+      "keys": [
+        "solves"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[120]",
+      "keys": [
+        "id",
+        "name",
+        "category",
+        "points",
+        "author",
+        "description",
+        "downloads",
+        "instance",
+        "hints",
+        "_count",
+        "currentPoints"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[126]",
+      "keys": [
+        "solves"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[127]",
+      "keys": [
+        "id",
+        "name",
+        "category",
+        "points",
+        "author",
+        "description",
+        "downloads",
+        "instance",
+        "hints",
+        "_count",
+        "currentPoints"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[132]",
+      "keys": [
+        "solves"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[133]",
+      "keys": [
+        "id",
+        "name",
+        "category",
+        "points",
+        "author",
+        "description",
+        "downloads",
+        "instance",
+        "hints",
+        "_count",
+        "currentPoints"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[139]",
+      "keys": [
+        "solves"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[142]",
+      "keys": [
+        "id",
+        "name",
+        "category",
+        "points",
+        "author",
+        "description",
+        "downloads",
+        "instance",
+        "hints",
+        "_count",
+        "currentPoints"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[148]",
+      "keys": [
+        "solves"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[150]",
+      "keys": [
+        "id",
+        "name",
+        "category",
+        "points",
+        "author",
+        "description",
+        "downloads",
+        "instance",
+        "hints",
+        "_count",
+        "currentPoints"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[154]",
+      "keys": [
+        "solves"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[155]",
+      "keys": [
+        "id",
+        "name",
+        "category",
+        "points",
+        "author",
+        "description",
+        "downloads",
+        "instance",
+        "hints",
+        "_count",
+        "currentPoints"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[160]",
+      "keys": [
+        "solves"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[161]",
+      "keys": [
+        "id",
+        "name",
+        "category",
+        "points",
+        "author",
+        "description",
+        "downloads",
+        "instance",
+        "hints",
+        "_count",
+        "currentPoints"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[166]",
+      "keys": [
+        "solves"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[168]",
+      "keys": [
+        "id",
+        "name",
+        "category",
+        "points",
+        "author",
+        "description",
+        "downloads",
+        "instance",
+        "hints",
+        "_count",
+        "currentPoints"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[174]",
+      "keys": [
+        "solves"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[176]",
+      "keys": [
+        "id",
+        "name",
+        "category",
+        "points",
+        "author",
+        "description",
+        "downloads",
+        "instance",
+        "hints",
+        "_count",
+        "currentPoints"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[180]",
+      "keys": [
+        "solves"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[182]",
+      "keys": [
+        "id",
+        "name",
+        "category",
+        "points",
+        "author",
+        "description",
+        "downloads",
+        "instance",
+        "hints",
+        "_count",
+        "currentPoints"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[187]",
+      "keys": [
+        "solves"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[190]",
+      "keys": [
+        "id",
+        "name",
+        "category",
+        "points",
+        "author",
+        "description",
+        "downloads",
+        "instance",
+        "hints",
+        "_count",
+        "currentPoints"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[194]",
+      "keys": [
+        "solves"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[197]",
+      "keys": [
+        "id",
+        "name",
+        "category",
+        "points",
+        "author",
+        "description",
+        "downloads",
+        "instance",
+        "hints",
+        "_count",
+        "currentPoints"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[199]",
+      "target_string": "extremely original"
+    },
+    {
+      "path": "$.nodes[1].data[200]",
+      "target_string": "It seems that I have accidentally leaked my flag: oyO+UrMXccyqeo2W+WA5jZPVXNSAyYVwGt<br>\r\n<br>\r\nGood thing that my computer generated keys to encrypt my flag before releasing it to the public. The flag for this challenge will be \"LITCTF\" followed by a string of characters. Make sure to insert curly braces yourself: \"LITCTF{...}\"."
+    },
+    {
+      "path": "$.nodes[1].data[201]",
+      "keys": [
+        "solves"
+      ]
+    },
+    {
+      "path": "$.nodes[1].data[203]",
+      "list_len": 0
+    },
+    {
+      "path": "$.nodes[1].uses",
+      "keys": []
+    }
+  ],
+  "parsed": {
+    "type": "data",
+    "nodes": [
+      {
+        "type": "data",
+        "data": [
+          {
+            "loggedIn": 1,
+            "name": 2,
+            "isAdmin": 3,
+            "standardStartTime": 4,
+            "standardProblems": 5
+          },
+          true,
+          "plasma1241a679fbd0429e",
+          false,
+          null,
+          [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          ""
+        ],
+        "uses": {}
+      },
+      {
+        "type": "data",
+        "data": [
+          {
+            "challenges": 1,
+            "solves": 203,
+            "teamId": 204,
+            "endTime": 205
+          },
+          [
+            2,
+            14,
+            24,
+            32,
+            40,
+            47,
+            54,
+            63,
+            70,
+            77,
+            87,
+            95,
+            103,
+            111,
+            120,
+            127,
+            133,
+            142,
+            150,
+            155,
+            161,
+            168,
+            176,
+            182,
+            190,
+            197
+          ],
+          {
+            "id": 3,
+            "name": 4,
+            "category": 5,
+            "points": 6,
+            "author": 7,
+            "description": 8,
+            "downloads": 9,
+            "instance": 9,
+            "hints": 10,
+            "_count": 11,
+            "currentPoints": 13
+          },
+          13,
+          "introduction",
+          "misc",
+          100,
+          "joshadoodle",
+          "Were you paying attention?",
+          "",
+          "What happened at 10 AM ET on July 31st, 2026 and what message was sent at 11 AM ET on August 1st, 2026?",
+          {
+            "solves": 12
+          },
+          110,
+          30,
+          {
+            "id": 15,
+            "name": 16,
+            "category": 17,
+            "points": 18,
+            "author": 19,
+            "description": 20,
+            "downloads": 9,
+            "instance": 9,
+            "hints": 9,
+            "_count": 21,
+            "currentPoints": 23
+          },
+          15,
+          "my first ctf",
+          "web",
+          500,
+          "halp",
+          "Your classic beginner CTF problem<br>\r\n<a href=\"http://136.115.87.65:31771/\">http://136.115.87.65:31771/</a>",
+          {
+            "solves": 22
+          },
+          258,
+          121,
+          {
+            "id": 25,
+            "name": 26,
+            "category": 17,
+            "points": 18,
+            "author": 27,
+            "description": 28,
+            "downloads": 9,
+            "instance": 9,
+            "hints": 9,
+            "_count": 29,
+            "currentPoints": 31
+          },
+          19,
+          "cookie monster",
+          "Bhavy",
+          "om nom nom<br>\r\n<a href=\"http://136.115.87.65:31775/\">http://136.115.87.65:31775/</a>",
+          {
+            "solves": 30
+          },
+          233,
+          123,
+          {
+            "id": 33,
+            "name": 34,
+            "category": 35,
+            "points": 18,
+            "author": 7,
+            "description": 36,
+            "downloads": 9,
+            "instance": 9,
+            "hints": 9,
+            "_count": 37,
+            "currentPoints": 39
+          },
+          1,
+          "any secrets could instantly [be] imparted",
+          "crypto",
+          "Cody and Tiger have just had an argument, where Cody has shared Tiger's deepest, darkest secret. The following was one of their recorded interactions during their argument.<br>\r\n<br>\r\nTiger: Et tu, Brute?<br>\r\nCody: HEP?PBw=O?EE)fQh-qo)_0/o0n)casks]y.<br>\r\n<br>\r\nNote that the flag will be in the format LITCTF{...}.",
+          {
+            "solves": 38
+          },
+          231,
+          124,
+          {
+            "id": 41,
+            "name": 42,
+            "category": 35,
+            "points": 18,
+            "author": 43,
+            "description": 44,
+            "downloads": 9,
+            "instance": 9,
+            "hints": 9,
+            "_count": 45,
+            "currentPoints": 39
+          },
+          3,
+          "double disguise",
+          "modulus998244353",
+          "Oopps, I ran accidentally ran an encryption program on my flag. Now I only have: ZmN+aX5sUWwbTEt1fRpYRk51SV9aVw==<br>\r\n<br>\r\nCan you help me the original flag?",
+          {
+            "solves": 46
+          },
+          227,
+          {
+            "id": 48,
+            "name": 49,
+            "category": 17,
+            "points": 18,
+            "author": 7,
+            "description": 50,
+            "downloads": 9,
+            "instance": 9,
+            "hints": 9,
+            "_count": 51,
+            "currentPoints": 53
+          },
+          18,
+          "color palette",
+          "Say hello to the new LIT logo colors! They will adorn our new flag. Don't you love the look?<br>\r\n<a href=\"http://136.115.87.65:31774/\">http://136.115.87.65:31774/</a>",
+          {
+            "solves": 52
+          },
+          221,
+          125,
+          {
+            "id": 55,
+            "name": 56,
+            "category": 17,
+            "points": 18,
+            "author": 57,
+            "description": 58,
+            "downloads": 9,
+            "instance": 9,
+            "hints": 59,
+            "_count": 60,
+            "currentPoints": 62
+          },
+          16,
+          "world cup chat",
+          "Ninjaprime",
+          "After the Brazil vs Morocco World Cup game on Saturday, June 13, 2026, Vini Jr. and Achraf Hakimi were chatting about a secret flag for LIT.<br>\r\nAs their conversation happened, a spy recorded their every word, sending it to a news outlet.\r\nThe spy's words were encrypted in a very weird way. Can you help us recover their original message?<br>\r\n<a href=\"http://136.115.87.65:31772/\">http://136.115.87.65:31772/</a>",
+          "Do you know what a unicode entity code is? Try using the unicode entity decimal code.",
+          {
+            "solves": 61
+          },
+          195,
+          128,
+          {
+            "id": 64,
+            "name": 65,
+            "category": 5,
+            "points": 18,
+            "author": 19,
+            "description": 66,
+            "downloads": 9,
+            "instance": 9,
+            "hints": 9,
+            "_count": 67,
+            "currentPoints": 69
+          },
+          2,
+          "kcufniarb",
+          "----------]<-----<-----------<--------<------->>>>+[<<<++++,+++,-----------,<+++,>,<---,>>-------------,+++++++,+++++++++++,++++++++++,-----,-----,+++++,+++++,-------------------,---,++++++,----------,<-----------,>>,-,-,<+++++++,++++++++,-------------,<--,---,-----------,>>,<<++++++,>>+,<------,",
+          {
+            "solves": 68
+          },
+          185,
+          130,
+          {
+            "id": 71,
+            "name": 72,
+            "category": 5,
+            "points": 18,
+            "author": 19,
+            "description": 73,
+            "downloads": 74,
+            "instance": 9,
+            "hints": 9,
+            "_count": 75,
+            "currentPoints": 69
+          },
+          10,
+          "pw.zip",
+          "Thought this password-protected zip would keep the flag safe, but I just found out the password I used was one of the 100 most used passwords of 2025!",
+          "https://drive.google.com/file/d/1yXP1m2GnFrdyASQR6c46YoLZ1umniKlH/view",
+          {
+            "solves": 76
+          },
+          179,
+          {
+            "id": 78,
+            "name": 79,
+            "category": 80,
+            "points": 18,
+            "author": 81,
+            "description": 82,
+            "downloads": 83,
+            "instance": 9,
+            "hints": 9,
+            "_count": 84,
+            "currentPoints": 86
+          },
+          21,
+          "long division",
+          "pwn",
+          "C0DET1GER",
+          "I made a calculator for dividing two 32-bit integers! I made sure that division by 0 doesn't happen and that the inputs fit in 32-bit integers. Since division only makes numbers smaller, surely it can't overflow ... right?<br>\r\nconnect via <code>nc 136.115.87.65 31777</code>",
+          "https://drive.google.com/file/d/1t5bL5vQ6F7P-Rg8hMzFpeL93LBuw9NbL/view",
+          {
+            "solves": 85
+          },
+          173,
+          132,
+          {
+            "id": 88,
+            "name": 89,
+            "category": 35,
+            "points": 18,
+            "author": 57,
+            "description": 90,
+            "downloads": 91,
+            "instance": 9,
+            "hints": 9,
+            "_count": 92,
+            "currentPoints": 94
+          },
+          5,
+          "faulty image 1 haha",
+          "haha Someone tampered with an image haha, and now we can't view it haha! Help the LIT team recover the image haha!",
+          "https://drive.google.com/file/d/1_lXe_94zE8ljyz8BH6xdRN16c4HgcA5D/view?usp=sharing",
+          {
+            "solves": 93
+          },
+          164,
+          133,
+          {
+            "id": 96,
+            "name": 97,
+            "category": 5,
+            "points": 18,
+            "author": 57,
+            "description": 98,
+            "downloads": 99,
+            "instance": 9,
+            "hints": 9,
+            "_count": 100,
+            "currentPoints": 102
+          },
+          9,
+          "git genug",
+          "We accidentally leaked a secret in this repo at some point but we think we cleaned it up before pushing. Can you prove us wrong?",
+          "https://drive.google.com/file/d/1JWXVuBcZkyNQDvBDwj1Hktq5FVl8aS2R/view",
+          {
+            "solves": 101
+          },
+          159,
+          134,
+          {
+            "id": 104,
+            "name": 105,
+            "category": 106,
+            "points": 18,
+            "author": 81,
+            "description": 107,
+            "downloads": 108,
+            "instance": 9,
+            "hints": 9,
+            "_count": 109,
+            "currentPoints": 102
+          },
+          25,
+          "cellular automaton",
+          "rev",
+          "I ran a cellular automaton on my flag and this is the output:<br>\r\n652b481a7c203a240b244f045b365f090016050e58227d270b37<br>\r\nI forgot what the flag is. Can you get it back?",
+          "https://drive.google.com/file/d/1-Ytp7OfHRaGubsNxX9OpHWJlDvtFugUA/view",
+          {
+            "solves": 110
+          },
+          160,
+          {
+            "id": 112,
+            "name": 113,
+            "category": 35,
+            "points": 18,
+            "author": 57,
+            "description": 114,
+            "downloads": 115,
+            "instance": 9,
+            "hints": 116,
+            "_count": 117,
+            "currentPoints": 119
+          },
+          11,
+          "faulty image 3",
+          "A hacker sent us another suspicious image. We don't know what to do with it. Maybe you do? It's pretty colorful though... ",
+          "https://drive.google.com/file/d/1pddzN1b6Q8_Gw5tVXYgT5KCVQGDrxINx/view?usp=sharing",
+          "What does it being colorful remind you of? Do you see a part of the border that is different color than the rest?",
+          {
+            "solves": 118
+          },
+          147,
+          137,
+          {
+            "id": 121,
+            "name": 122,
+            "category": 80,
+            "points": 18,
+            "author": 123,
+            "description": 124,
+            "downloads": 125,
+            "instance": 9,
+            "hints": 9,
+            "_count": 126,
+            "currentPoints": 119
+          },
+          23,
+          "secrets",
+          "w0152",
+          "Ever wonder what happens behind the scenes of every C program?<br>\r\nconnect via <code>nc 136.115.87.65 31779</code>",
+          "https://drive.google.com/file/d/1en3mjWrRg5in5vZIQ9jqfUgMqItFVoye/view",
+          {
+            "solves": 118
+          },
+          {
+            "id": 128,
+            "name": 129,
+            "category": 106,
+            "points": 18,
+            "author": 57,
+            "description": 130,
+            "downloads": 131,
+            "instance": 9,
+            "hints": 9,
+            "_count": 132,
+            "currentPoints": 119
+          },
+          26,
+          "sequence lock",
+          "An old vault hums with a rhythm only the Fibonacci sequence could love. Feed it the right words and it will click open, by jove.",
+          "https://drive.google.com/file/d/144clmnA4JvihRgg69lrDs0WNIWnOIc3P/view",
+          {
+            "solves": 118
+          },
+          {
+            "id": 134,
+            "name": 135,
+            "category": 5,
+            "points": 18,
+            "author": 136,
+            "description": 137,
+            "downloads": 9,
+            "instance": 9,
+            "hints": 138,
+            "_count": 139,
+            "currentPoints": 141
+          },
+          28,
+          "be social",
+          "ethan",
+          "Our friend John might've been a little too careless this time...<br>\r\nWrap your flag with LITCTF{}.<br>\r\nhttps://bsky.app/profile/jsmithf.bsky.social<br>\r\n<a href=\"http://136.115.87.65:31781/\">http://136.115.87.65:31781/</a>",
+          "Bluesky itself is not the target of this challenge. The profile linked is provided for reference only, and obtaining or cracking the login credentials to the user of the profile is not part of the challenge.",
+          {
+            "solves": 140
+          },
+          144,
+          138,
+          {
+            "id": 143,
+            "name": 144,
+            "category": 35,
+            "points": 18,
+            "author": 57,
+            "description": 145,
+            "downloads": 146,
+            "instance": 9,
+            "hints": 147,
+            "_count": 148,
+            "currentPoints": 149
+          },
+          12,
+          "faulty image 4",
+          "Something's off about this image. The flag you see isn't the flag you want... again. This time, the hacker corrupted some of the pixels, separating them from encoding information together as a whole.",
+          "https://drive.google.com/file/d/1kijxzaMFEYhXWJUWJpl-1Q-Z3CB99Mf8/view?usp=sharing",
+          "Some pixels have unusually small blue values, almost like they've been clipped to 4 bits. Which pixels exactly?",
+          {
+            "solves": 149
+          },
+          139,
+          {
+            "id": 151,
+            "name": 152,
+            "category": 17,
+            "points": 18,
+            "author": 136,
+            "description": 153,
+            "downloads": 9,
+            "instance": 9,
+            "hints": 9,
+            "_count": 154,
+            "currentPoints": 149
+          },
+          14,
+          "image fetcher",
+          "I built this website to fetch images from online, but I didn't do a very good job of securing it...<br>\r\n<a href=\"http://136.115.87.65:31770/\">http://136.115.87.65:31770/</a>",
+          {
+            "solves": 149
+          },
+          {
+            "id": 156,
+            "name": 157,
+            "category": 80,
+            "points": 18,
+            "author": 7,
+            "description": 158,
+            "downloads": 159,
+            "instance": 9,
+            "hints": 9,
+            "_count": 160,
+            "currentPoints": 149
+          },
+          22,
+          "spiderman",
+          "insert spiderman meme here<br>\r\nconnect via <code>nc 136.115.87.65 31778</code>",
+          "https://drive.google.com/file/d/1b_wLOgIesAIr4yNLCweUkmn1BKpgmJAa/view",
+          {
+            "solves": 149
+          },
+          {
+            "id": 162,
+            "name": 163,
+            "category": 106,
+            "points": 18,
+            "author": 57,
+            "description": 164,
+            "downloads": 165,
+            "instance": 9,
+            "hints": 9,
+            "_count": 166,
+            "currentPoints": 149
+          },
+          27,
+          "pathfinder",
+          "I found this weird little program on an old drive of my grandpa's. It just asks for \"the thing\" and tells you yes or no. It never prints what it actually wants or gives any hints. Figure out what it's checking, and figure out what it wants to hear, so I can finally go find the way.",
+          "https://drive.google.com/file/d/1tSlXtLeI6CbTO8NIrHcrqSSuFtPQvqwZ/view",
+          {
+            "solves": 167
+          },
+          140,
+          {
+            "id": 169,
+            "name": 170,
+            "category": 80,
+            "points": 18,
+            "author": 171,
+            "description": 172,
+            "downloads": 173,
+            "instance": 9,
+            "hints": 9,
+            "_count": 174,
+            "currentPoints": 175
+          },
+          24,
+          "greeter",
+          "vyx7",
+          "How's your day going?<br>\r\nconnect via <code>nc 136.115.87.65 31780</code>",
+          "https://drive.google.com/file/d/1g1nt01gIL_GqeEoMdI_7iADR_B9Q5aTr/view",
+          {
+            "solves": 94
+          },
+          141,
+          {
+            "id": 177,
+            "name": 178,
+            "category": 5,
+            "points": 18,
+            "author": 7,
+            "description": 179,
+            "downloads": 9,
+            "instance": 9,
+            "hints": 9,
+            "_count": 180,
+            "currentPoints": 181
+          },
+          7,
+          "space radiation",
+          "We've received this transmission from space. However, it seems that some radiation has altered the message! Help us recover the original, important message: 84ea cc57 4906 d24c cebd 93a2 3508 b04d 8b8f 8731 bc5a 0675 8a39 4143 b443 9ec3 030b b014 7066 5c34 2c18 b151 cb44 823d",
+          {
+            "solves": 39
+          },
+          143,
+          {
+            "id": 183,
+            "name": 184,
+            "category": 80,
+            "points": 18,
+            "author": 123,
+            "description": 185,
+            "downloads": 186,
+            "instance": 9,
+            "hints": 9,
+            "_count": 187,
+            "currentPoints": 189
+          },
+          20,
+          "key",
+          "because bread tastes better than key<br>\r\nconnect via <code>nc 136.115.87.65 31776</code>",
+          "https://drive.google.com/file/d/1uLWuzDJ8_z3qgi_QREJ0NrRIrWUJIQoZ/view",
+          {
+            "solves": 188
+          },
+          118,
+          145,
+          {
+            "id": 191,
+            "name": 192,
+            "category": 5,
+            "points": 18,
+            "author": 57,
+            "description": 193,
+            "downloads": 9,
+            "instance": 9,
+            "hints": 9,
+            "_count": 194,
+            "currentPoints": 196
+          },
+          8,
+          "youtube adventure",
+          "My flag seems to have been scattered across Youtube! Can you find it and piece it together for me? Starting link: https://youtu.be/wKz32opINzo",
+          {
+            "solves": 195
+          },
+          53,
+          192,
+          {
+            "id": 198,
+            "name": 199,
+            "category": 35,
+            "points": 18,
+            "author": 7,
+            "description": 200,
+            "downloads": 9,
+            "instance": 9,
+            "hints": 9,
+            "_count": 201,
+            "currentPoints": 202
+          },
+          4,
+          "extremely original",
+          "It seems that I have accidentally leaked my flag: oyO+UrMXccyqeo2W+WA5jZPVXNSAyYVwGt<br>\r\n<br>\r\nGood thing that my computer generated keys to encrypt my flag before releasing it to the public. The flag for this challenge will be \"LITCTF\" followed by a string of characters. Make sure to insert curly braces yourself: \"LITCTF{...}\".",
+          {
+            "solves": 78
+          },
+          278,
+          [],
+          "wiy9of13zf64hcz",
+          "Aug 3, 2026 11:00-04:00"
+        ],
+        "uses": {}
+      }
+    ]
+  }
+}
