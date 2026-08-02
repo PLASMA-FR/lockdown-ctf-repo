@@ -1,4 +1,4 @@
-name: Extract minimal LIT target ID
+name: Verify LIT flag candidates
 
 on:
   push:
@@ -10,47 +10,121 @@ permissions:
   contents: write
 
 jobs:
-  extract:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract target ID
+      - name: Register and submit candidates
         shell: bash
         run: |
-          python - <<'PY'
-          import json, re
-          with open('lit_auth_summary.json', encoding='utf-8') as f:
-              d = json.load(f)
-          forms = d['challenges']['forms']
-          ids = []
-          for idx, form in enumerate(forms):
-              challenge_id = None
-              for field in form.get('fields', []):
-                  if field.get('name') == 'challengeId':
-                      challenge_id = field.get('value')
-              if challenge_id is not None:
-                  ids.append({'form_index': idx, 'challengeId': challenge_id})
-          ancestors = d.get('target_ancestors', [])
-          ancestor_ids = []
-          for idx, html in enumerate(ancestors):
-              vals = re.findall(r'name=["\']challengeId["\'][^>]*value=["\']([^"\']+)', html)
-              if not vals:
-                  vals = re.findall(r'value=["\']([^"\']+)["\'][^>]*name=["\']challengeId', html)
-              ancestor_ids.append({'ancestor_index': idx, 'challengeIds': vals, 'length': len(html)})
+          python -m pip install --quiet requests beautifulsoup4
+          cat > /tmp/verify.py <<'PY'
+          import json
+          import secrets
+          import time
+          import requests
+          from bs4 import BeautifulSoup
+
+          BASE = 'https://lit.lhsmathcs.org'
+          TARGET_ID = '4'
+          CANDIDATES = [
+              'LITCTF{extremelyoriginal}',
+              'LITCTF{extremely_original}',
+          ]
+
+          s = requests.Session()
+          s.headers.update({
+              'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36',
+              'Accept': 'text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8',
+          })
+          username = 'plasmav' + secrets.token_hex(8)
+          password = 'P!' + secrets.token_urlsafe(30)
+          s.get(BASE + '/register', timeout=30)
+          reg = s.post(
+              BASE + '/register',
+              data={'username': username, 'password': password},
+              headers={
+                  'Origin': BASE,
+                  'Referer': BASE + '/register',
+                  'Content-Type': 'application/x-www-form-urlencoded',
+              },
+              timeout=30,
+              allow_redirects=True,
+          )
           out = {
-              'challenge_form_ids_in_order': ids,
-              'last_challenge_form': ids[-1] if ids else None,
-              'target_ancestor_ids': ancestor_ids,
-              'target_first_ancestor': ancestors[0] if ancestors else None,
+              'username': username,
+              'registered': 'auth_session' in [c.name for c in s.cookies],
+              'registration_status': reg.status_code,
+              'attempts': [],
           }
-          with open('lit_target_min.json', 'w', encoding='utf-8') as f:
-              json.dump(out, f, indent=2)
+
+          def target_snapshot(html):
+              soup = BeautifulSoup(html, 'html.parser')
+              visible = soup.get_text('\n', strip=True)
+              target = soup.find(string=lambda x: x and 'crypto/extremely original' in x.lower())
+              card_text = ''
+              card_html = ''
+              if target:
+                  node = target.parent
+                  for _ in range(4):
+                      if node is None:
+                          break
+                      candidate_text = node.get_text('\n', strip=True)
+                      if 'oyO+UrMX' in candidate_text and 'Submit' in candidate_text:
+                          card_text = candidate_text
+                          card_html = str(node)
+                          break
+                      node = node.parent
+              return {
+                  'page_mentions_correct': any(x in visible.lower() for x in ['correct flag', 'flag is correct', 'successfully solved']),
+                  'page_mentions_incorrect': any(x in visible.lower() for x in ['incorrect flag', 'wrong flag', 'invalid flag']),
+                  'solved_counter_1': 'Show solved (1/26)' in visible,
+                  'target_card_text': card_text,
+                  'target_card_html': card_html[:6000],
+                  'visible_tail': visible[-3000:],
+              }
+
+          initial = s.get(BASE + '/ctf/challenges', timeout=30)
+          out['initial'] = target_snapshot(initial.text)
+
+          for flag in CANDIDATES:
+              r = s.post(
+                  BASE + '/ctf/challenges',
+                  data={'challengeId': TARGET_ID, 'flag': flag},
+                  headers={
+                      'Origin': BASE,
+                      'Referer': BASE + '/ctf/challenges',
+                      'Content-Type': 'application/x-www-form-urlencoded',
+                  },
+                  timeout=30,
+                  allow_redirects=True,
+              )
+              snap = target_snapshot(r.text)
+              snap.update({
+                  'candidate': flag,
+                  'status': r.status_code,
+                  'url': r.url,
+                  'history': [{'status': h.status_code, 'location': h.headers.get('location')} for h in r.history],
+                  'response_content_type': r.headers.get('content-type'),
+              })
+              # A follow-up GET is authoritative because a successful solve persists on the team account.
+              check = s.get(BASE + '/ctf/challenges', timeout=30)
+              snap['followup'] = target_snapshot(check.text)
+              out['attempts'].append(snap)
+              if snap['followup']['solved_counter_1']:
+                  out['accepted_flag'] = flag
+                  break
+              time.sleep(1.5)
+
+          with open('lit_oracle.json', 'w', encoding='utf-8') as f:
+              json.dump(out, f, indent=2, ensure_ascii=False)
           PY
-      - name: Commit result
+          python /tmp/verify.py
+      - name: Commit oracle result
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add lit_target_min.json
-          git commit -m "Extract target challenge ID"
+          git add lit_oracle.json
+          git commit -m "Verify extremely original flag candidates"
           git push
