@@ -1,0 +1,71 @@
+name: LIT route probe
+
+on:
+  push:
+    paths:
+      - .github/workflows/lit-probe.yml
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fetch public routes and source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          base='https://lit.lhsmathcs.org'
+          paths=(
+            '/'
+            '/login'
+            '/register'
+            '/ctf'
+            '/ctf/challenges'
+            '/ctf/solves/4'
+            '/robots.txt'
+            '/sitemap.xml'
+            '/__data.json'
+            '/login/__data.json'
+            '/register/__data.json'
+            '/ctf/__data.json'
+            '/ctf/challenges/__data.json'
+            '/ctf/solves/4/__data.json'
+          )
+          i=0
+          for path in "${paths[@]}"; do
+            i=$((i+1))
+            safe=$(printf '%s' "$path" | sed 's#[^A-Za-z0-9._-]#_#g')
+            curl -sS -L --compressed -D "out/${i}_${safe}.headers" -o "out/${i}_${safe}.body" "$base$path" || true
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, json
+          urls=set()
+          for p in Path('out').glob('*.body'):
+              try: text=p.read_text(errors='replace')
+              except Exception: continue
+              for m in re.finditer(r'''(?:src|href)=["']([^"']+)["']''', text):
+                  u=m.group(1)
+                  if u.startswith('/_app/') or u.startswith('/favicon'):
+                      urls.add(u)
+          Path('out/assets.txt').write_text('\n'.join(sorted(urls)))
+          print('ASSETS')
+          print('\n'.join(sorted(urls)))
+          PY
+          while IFS= read -r asset; do
+            [ -z "$asset" ] && continue
+            safe=$(printf '%s' "$asset" | sed 's#[^A-Za-z0-9._-]#_#g')
+            curl -sS -L --compressed -D "out/asset_${safe}.headers" -o "out/asset_${safe}.body" "$base$asset" || true
+          done < out/assets.txt
+          tar -czf lit-probe.tar.gz out
+      - name: Upload probe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lit-probe
+          path: lit-probe.tar.gz
+          if-no-files-found: error
+          retention-days: 1
