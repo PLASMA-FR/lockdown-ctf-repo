@@ -1,4 +1,4 @@
-name: LIT CTF authenticated fetch
+name: LIT CTF dump parser
 
 on:
   push:
@@ -10,132 +10,73 @@ permissions:
   contents: write
 
 jobs:
-  fetch:
+  parse:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fetch authenticated LIT challenge pages
+      - name: Produce compact authenticated summary
         shell: bash
         run: |
-          python -m pip install --quiet requests beautifulsoup4
-          cat > /tmp/fetch_lit.py <<'PY'
+          python -m pip install --quiet beautifulsoup4
+          cat > /tmp/parse_dump.py <<'PY'
           import json
-          import secrets
-          import string
-          from urllib.parse import urljoin
-
-          import requests
           from bs4 import BeautifulSoup
 
-          BASE = "https://lit.lhsmathcs.org"
-          s = requests.Session()
-          s.headers.update({
-              "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36"
-          })
-          out = {}
+          with open('lit_dump.json', encoding='utf-8') as f:
+              raw = json.load(f)
 
-          def snap(label, response, include_text=True):
-              item = {
-                  "status": response.status_code,
-                  "url": response.url,
-                  "history": [{"status": h.status_code, "url": h.url, "location": h.headers.get("location")} for h in response.history],
-                  "content_type": response.headers.get("content-type"),
-                  "headers": {k: v for k, v in response.headers.items() if k.lower() in {"location", "content-type", "server", "x-sveltekit-page", "x-sveltekit-action"}},
-              }
-              if include_text:
-                  item["text"] = response.text
-              out[label] = item
-              return response
+          summary = {}
+          for key, value in raw.items():
+              if not isinstance(value, dict):
+                  summary[key] = value
+                  continue
+              item = {k: v for k, v in value.items() if k != 'text'}
+              text = value.get('text')
+              if isinstance(text, str):
+                  content_type = str(value.get('content_type', ''))
+                  if 'html' in content_type or '<html' in text[:500].lower():
+                      soup = BeautifulSoup(text, 'html.parser')
+                      item['visible_text'] = soup.get_text('\n', strip=True)
+                      item['forms'] = []
+                      for form in soup.find_all('form'):
+                          item['forms'].append({
+                              'action': form.get('action'),
+                              'method': form.get('method'),
+                              'text': form.get_text(' ', strip=True),
+                              'fields': [
+                                  {
+                                      'tag': el.name,
+                                      'name': el.get('name'),
+                                      'type': el.get('type'),
+                                      'value': el.get('value'),
+                                      'placeholder': el.get('placeholder')
+                                  }
+                                  for el in form.find_all(['input', 'button', 'textarea', 'select'])
+                              ]
+                          })
+                      item['links'] = [
+                          {'text': a.get_text(' ', strip=True), 'href': a.get('href')}
+                          for a in soup.find_all('a', href=True)
+                      ]
+                      item['scripts'] = [
+                          {'src': script.get('src'), 'type': script.get('type'), 'text': script.string or ''}
+                          for script in soup.find_all('script')
+                      ]
+                  else:
+                      item['raw_text'] = text
+              summary[key] = item
 
-          r = snap("register_get", s.get(BASE + "/register", timeout=30))
-          soup = BeautifulSoup(r.text, "html.parser")
-          forms = []
-          for form in soup.find_all("form"):
-              forms.append({
-                  "action": form.get("action"),
-                  "method": form.get("method"),
-                  "inputs": [
-                      {"name": i.get("name"), "type": i.get("type"), "value": i.get("value"), "placeholder": i.get("placeholder")}
-                      for i in form.find_all(["input", "button"])
-                  ],
-              })
-          out["forms"] = forms
-
-          username = "plasma" + secrets.token_hex(6)
-          password = "P!" + secrets.token_urlsafe(24)
-
-          # Derive the registration form field names, falling back to the visible names.
-          form = soup.find("form")
-          action = urljoin(r.url, form.get("action") if form and form.get("action") else "/register")
-          names = [i.get("name") for i in form.find_all("input") if i.get("name")] if form else []
-          team_field = next((n for n in names if "team" in n.lower() or "user" in n.lower() or "name" in n.lower()), "teamname")
-          pass_field = next((n for n in names if "pass" in n.lower()), "password")
-          data = {team_field: username, pass_field: password}
-          # Preserve hidden fields if present.
-          if form:
-              for i in form.find_all("input"):
-                  if i.get("name") and i.get("type") == "hidden":
-                      data[i.get("name")] = i.get("value", "")
-
-          rr = snap("register_post", s.post(action, data=data, timeout=30, allow_redirects=True))
-          out["registration"] = {
-              "username": username,
-              "submitted_action": action,
-              "submitted_field_names": sorted(data.keys()),
-              "cookie_names": sorted(c.name for c in s.cookies),
-          }
-
-          # If registration did not establish a session, try an explicit login with the generated credentials.
-          challenge_probe = s.get(BASE + "/ctf/challenges", timeout=30, allow_redirects=True)
-          if challenge_probe.url.rstrip("/").endswith("/login"):
-              lr = s.get(BASE + "/login", timeout=30)
-              ls = BeautifulSoup(lr.text, "html.parser")
-              lf = ls.find("form")
-              laction = urljoin(lr.url, lf.get("action") if lf and lf.get("action") else "/login")
-              lnames = [i.get("name") for i in lf.find_all("input") if i.get("name")] if lf else []
-              lteam = next((n for n in lnames if "team" in n.lower() or "user" in n.lower() or "name" in n.lower()), team_field)
-              lpass = next((n for n in lnames if "pass" in n.lower()), pass_field)
-              ldata = {lteam: username, lpass: password}
-              if lf:
-                  for i in lf.find_all("input"):
-                      if i.get("name") and i.get("type") == "hidden":
-                          ldata[i.get("name")] = i.get("value", "")
-              snap("login_post", s.post(laction, data=ldata, timeout=30, allow_redirects=True))
-
-          paths = [
-              "/ctf/challenges",
-              "/ctf/solves/4",
-              "/ctf/challenges/__data.json",
-              "/ctf/solves/4/__data.json",
-              "/ctf/__data.json",
-              "/login/__data.json",
-          ]
-          for path in paths:
-              try:
-                  response = s.get(BASE + path, timeout=30, allow_redirects=True)
-                  snap("get_" + path.strip("/").replace("/", "__").replace(".", "_"), response)
-              except Exception as exc:
-                  out["get_" + path.strip("/").replace("/", "__").replace(".", "_")] = {"error": repr(exc)}
-
-          # Extract links from the authenticated challenge page for additional endpoints and attachments.
-          cp = out.get("get_ctf__challenges", {}).get("text", "")
-          cs = BeautifulSoup(cp, "html.parser")
-          links = []
-          for a in cs.find_all("a", href=True):
-              links.append({"text": a.get_text(" ", strip=True), "href": urljoin(BASE + "/ctf/challenges", a["href"])})
-          out["challenge_links"] = links
-
-          with open("lit_dump.json", "w", encoding="utf-8") as f:
-              json.dump(out, f, indent=2, ensure_ascii=False)
+          with open('lit_summary.json', 'w', encoding='utf-8') as f:
+              json.dump(summary, f, indent=2, ensure_ascii=False)
           PY
-          python /tmp/fetch_lit.py
+          python /tmp/parse_dump.py
 
-      - name: Commit result
+      - name: Commit compact summary
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add lit_dump.json
-          git commit -m "Add authenticated LIT challenge dump"
+          git add lit_summary.json
+          git commit -m "Add compact authenticated LIT summary"
           git push
