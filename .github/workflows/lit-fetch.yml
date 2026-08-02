@@ -1,4 +1,4 @@
-name: LIT CTF authenticated challenge fetch
+name: Extract LIT target form
 
 on:
   push:
@@ -10,153 +10,41 @@ permissions:
   contents: write
 
 jobs:
-  fetch:
+  extract:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Register and fetch challenge data
+      - name: Extract target metadata
         shell: bash
         run: |
-          python -m pip install --quiet requests beautifulsoup4
-          cat > /tmp/auth_fetch.py <<'PY'
+          python - <<'PY'
           import json
-          import secrets
-          from urllib.parse import urljoin
 
-          import requests
-          from bs4 import BeautifulSoup
+          with open('lit_auth_summary.json', encoding='utf-8') as f:
+              data = json.load(f)
 
-          BASE = 'https://lit.lhsmathcs.org'
-          s = requests.Session()
-          s.headers.update({
-              'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36',
-              'Accept': 'text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8',
-          })
-          username = 'plasma' + secrets.token_hex(8)
-          password = 'P!' + secrets.token_urlsafe(30)
-          result = {'username': username}
-
-          def compact_response(r):
-              return {
-                  'status': r.status_code,
-                  'url': r.url,
-                  'history': [{'status': h.status_code, 'url': h.url, 'location': h.headers.get('location')} for h in r.history],
-                  'content_type': r.headers.get('content-type'),
-                  'cookie_names': sorted(c.name for c in s.cookies),
-              }
-
-          def parse_html(text):
-              soup = BeautifulSoup(text, 'html.parser')
-              return {
-                  'visible_text': soup.get_text('\n', strip=True),
-                  'forms': [
-                      {
-                          'action': form.get('action'),
-                          'method': form.get('method'),
-                          'text': form.get_text(' ', strip=True),
-                          'html': str(form),
-                          'fields': [
-                              {
-                                  'tag': el.name,
-                                  'name': el.get('name'),
-                                  'type': el.get('type'),
-                                  'value': el.get('value'),
-                                  'placeholder': el.get('placeholder')
-                              }
-                              for el in form.find_all(['input', 'button', 'textarea', 'select'])
-                          ]
-                      }
-                      for form in soup.find_all('form')
-                  ],
-                  'links': [{'text': a.get_text(' ', strip=True), 'href': a.get('href')} for a in soup.find_all('a', href=True)],
-                  'scripts': [{'src': x.get('src'), 'type': x.get('type'), 'text': x.string or ''} for x in soup.find_all('script')],
-              }
-
-          rg = s.get(BASE + '/register', timeout=30)
-          result['register_get'] = compact_response(rg)
-          rs = BeautifulSoup(rg.text, 'html.parser')
-          rf = rs.find('form')
-          action = urljoin(rg.url, rf.get('action') if rf and rf.get('action') else '/register')
-          payload = {'username': username, 'password': password}
-          if rf:
-              for i in rf.find_all('input'):
-                  if i.get('type') == 'hidden' and i.get('name'):
-                      payload[i['name']] = i.get('value', '')
-          rp = s.post(
-              action,
-              data=payload,
-              headers={
-                  'Origin': BASE,
-                  'Referer': BASE + '/register',
-                  'Content-Type': 'application/x-www-form-urlencoded',
+          c = data.get('challenges', {})
+          out = {
+              'authenticated': data.get('authenticated'),
+              'registration': {
+                  'username': data.get('username'),
+                  'register_post': data.get('register_post'),
               },
-              timeout=30,
-              allow_redirects=True,
-          )
-          result['register_post'] = compact_response(rp)
-          result['register_post']['body_text'] = BeautifulSoup(rp.text, 'html.parser').get_text('\n', strip=True)[:5000]
-
-          # Explicit login fallback using the same same-origin headers.
-          probe = s.get(BASE + '/ctf/challenges', timeout=30, allow_redirects=True)
-          if probe.url.rstrip('/').endswith('/login'):
-              lg = s.get(BASE + '/login', timeout=30)
-              lp = s.post(
-                  BASE + '/login',
-                  data={'username': username, 'password': password},
-                  headers={
-                      'Origin': BASE,
-                      'Referer': BASE + '/login',
-                      'Content-Type': 'application/x-www-form-urlencoded',
-                  },
-                  timeout=30,
-                  allow_redirects=True,
-              )
-              result['login_post'] = compact_response(lp)
-              result['login_post']['body_text'] = BeautifulSoup(lp.text, 'html.parser').get_text('\n', strip=True)[:5000]
-
-          for label, path in {
-              'challenges': '/ctf/challenges',
-              'challenge_data': '/ctf/challenges/__data.json',
-              'solves_4': '/ctf/solves/4',
-              'solves_4_data': '/ctf/solves/4/__data.json',
-              'profile': '/ctf/profile',
-          }.items():
-              r = s.get(BASE + path, timeout=30, allow_redirects=True)
-              item = compact_response(r)
-              if 'html' in str(r.headers.get('content-type', '')):
-                  item.update(parse_html(r.text))
-              else:
-                  item['raw_text'] = r.text
-              result[label] = item
-
-          # Isolate the challenge card containing the target title.
-          challenge_text = result.get('challenges', {}).get('visible_text', '')
-          result['authenticated'] = 'crypto/extremely original' in challenge_text
-          if result['authenticated']:
-              html = s.get(BASE + '/ctf/challenges', timeout=30).text
-              soup = BeautifulSoup(html, 'html.parser')
-              target = soup.find(string=lambda x: x and 'extremely original' in x.lower())
-              if target:
-                  node = target.parent
-                  snippets = []
-                  for _ in range(8):
-                      if node is None:
-                          break
-                      snippets.append(str(node))
-                      node = node.parent
-                  result['target_ancestors'] = snippets
-
-          with open('lit_auth_summary.json', 'w', encoding='utf-8') as f:
-              json.dump(result, f, indent=2, ensure_ascii=False)
+              'forms_count': len(c.get('forms', [])),
+              'last_12_forms': c.get('forms', [])[-12:],
+              'scripts': c.get('scripts', []),
+              'target_ancestors': data.get('target_ancestors', []),
+              'challenge_data': data.get('challenge_data'),
+              'solves_4_data': data.get('solves_4_data'),
+          }
+          with open('lit_target.json', 'w', encoding='utf-8') as f:
+              json.dump(out, f, indent=2, ensure_ascii=False)
           PY
-          python /tmp/auth_fetch.py
-
-      - name: Commit authenticated summary
+      - name: Commit target metadata
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add lit_auth_summary.json
-          git commit -m "Add authenticated LIT challenge summary"
+          git add lit_target.json
+          git commit -m "Extract extremely original target metadata"
           git push
