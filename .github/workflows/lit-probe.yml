@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - .github/workflows/lit-probe.yml
+  pull_request:
+    paths:
+      - .github/workflows/lit-probe.yml
 
 permissions:
   contents: read
@@ -43,7 +46,7 @@ jobs:
           done
           python3 - <<'PY'
           from pathlib import Path
-          import re, json
+          import re
           urls=set()
           for p in Path('out').glob('*.body'):
               try: text=p.read_text(errors='replace')
