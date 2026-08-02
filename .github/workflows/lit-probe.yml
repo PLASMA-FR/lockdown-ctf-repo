@@ -1,9 +1,6 @@
 name: LIT route probe
 
 on:
-  push:
-    paths:
-      - .github/workflows/lit-probe.yml
   pull_request:
     paths:
       - .github/workflows/lit-probe.yml
@@ -16,59 +13,121 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Fetch public routes and source
+      - name: Register temporary team and fetch challenge data
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p out
-          base='https://lit.lhsmathcs.org'
-          paths=(
-            '/'
-            '/login'
-            '/register'
-            '/ctf'
-            '/ctf/challenges'
-            '/ctf/solves/4'
-            '/robots.txt'
-            '/sitemap.xml'
-            '/__data.json'
-            '/login/__data.json'
-            '/register/__data.json'
-            '/ctf/__data.json'
-            '/ctf/challenges/__data.json'
-            '/ctf/solves/4/__data.json'
-          )
-          i=0
-          for path in "${paths[@]}"; do
-            i=$((i+1))
-            safe=$(printf '%s' "$path" | sed 's#[^A-Za-z0-9._-]#_#g')
-            curl -sS -L --compressed -D "out/${i}_${safe}.headers" -o "out/${i}_${safe}.body" "$base$path" || true
-          done
           python3 - <<'PY'
+          from __future__ import annotations
           from pathlib import Path
-          import re
-          urls=set()
-          for p in Path('out').glob('*.body'):
-              try: text=p.read_text(errors='replace')
-              except Exception: continue
-              for m in re.finditer(r'''(?:src|href)=["']([^"']+)["']''', text):
-                  u=m.group(1)
-                  if u.startswith('/_app/') or u.startswith('/favicon'):
-                      urls.add(u)
-          Path('out/assets.txt').write_text('\n'.join(sorted(urls)))
-          print('ASSETS')
-          print('\n'.join(sorted(urls)))
+          from urllib.request import build_opener, HTTPCookieProcessor, Request
+          from urllib.parse import urlencode, urljoin, urlparse
+          from http.cookiejar import CookieJar
+          import datetime, html, json, os, re, secrets, string
+
+          BASE = 'https://lit.lhsmathcs.org'
+          out = Path('out')
+          jar = CookieJar()
+          opener = build_opener(HTTPCookieProcessor(jar))
+          opener.addheaders = [('User-Agent', 'Mozilla/5.0 CTF participant route client')]
+
+          username = 'plasma-' + datetime.datetime.now(datetime.timezone.utc).strftime('%m%d%H%M%S') + '-' + secrets.token_hex(3)
+          password = 'Tmp!' + secrets.token_urlsafe(18)
+          (out / 'credentials.json').write_text(json.dumps({'username': username, 'password': password}, indent=2))
+
+          seen: set[str] = set()
+          def safe_name(url: str) -> str:
+              p = urlparse(url)
+              name = (p.path or '/').strip('/').replace('/', '__') or 'root'
+              if p.query:
+                  name += '__q_' + re.sub(r'[^A-Za-z0-9_.-]', '_', p.query)
+              return re.sub(r'[^A-Za-z0-9_.-]', '_', name)[:220]
+
+          def fetch(url_or_path: str, data: dict[str, str] | None = None, label: str | None = None):
+              url = urljoin(BASE + '/', url_or_path)
+              payload = urlencode(data).encode() if data is not None else None
+              req = Request(url, data=payload)
+              if payload is not None:
+                  req.add_header('Content-Type', 'application/x-www-form-urlencoded')
+              try:
+                  with opener.open(req, timeout=30) as r:
+                      body = r.read()
+                      final = r.geturl()
+                      status = r.status
+                      headers = dict(r.headers.items())
+              except Exception as e:
+                  body = repr(e).encode()
+                  final = url
+                  status = -1
+                  headers = {}
+              stem = label or safe_name(url)
+              (out / f'{stem}.body').write_bytes(body)
+              (out / f'{stem}.meta.json').write_text(json.dumps({'request_url': url, 'final_url': final, 'status': status, 'headers': headers}, indent=2))
+              return final, status, body, headers
+
+          fetch('/register', label='register_get')
+          final, status, body, headers = fetch('/register', {'username': username, 'password': password}, 'register_post')
+          final2, status2, body2, headers2 = fetch('/ctf/challenges', label='challenges_after_register')
+          if '/login' in final2:
+              fetch('/login', label='login_get')
+              fetch('/login', {'username': username, 'password': password}, 'login_post')
+              final2, status2, body2, headers2 = fetch('/ctf/challenges', label='challenges_after_login')
+
+          seeds = [
+              '/ctf/challenges', '/ctf/challenges/__data.json',
+              '/ctf/challenges/4', '/ctf/challenges/4/__data.json',
+              '/ctf/challenge/4', '/ctf/challenge/4/__data.json',
+              '/ctf/problems/4', '/ctf/problems/4/__data.json',
+              '/ctf/solves/4', '/ctf/solves/4/__data.json',
+              '/ctf', '/ctf/__data.json', '/api/challenges', '/api/challenges/4',
+              '/_app/immutable/entry/app.a4275d8a.js',
+              '/_app/immutable/entry/start.6ca85c88.js'
+          ]
+          queue = list(seeds)
+          discovered = set(queue)
+          max_fetches = 120
+          while queue and len(seen) < max_fetches:
+              path = queue.pop(0)
+              url = urljoin(BASE + '/', path)
+              if url in seen:
+                  continue
+              seen.add(url)
+              final, status, body, headers = fetch(url)
+              ctype = headers.get('Content-Type', '')
+              text = body.decode('utf-8', 'replace')
+              if 'text/html' in ctype or 'javascript' in ctype or path.endswith(('.js', '.json')):
+                  candidates = set()
+                  for pat in [
+                      r'''(?:src|href)=["']([^"']+)["']''',
+                      r'''import\(["']([^"']+)["']\)''',
+                      r'''from[ ]*["']([^"']+)["']''',
+                      r'''["'](/_app/immutable/[^"']+)["']''',
+                      r'''["'](/ctf/[^"']+)["']'''
+                  ]:
+                      candidates.update(m.group(1) for m in re.finditer(pat, text))
+                  for candidate in sorted(candidates):
+                      candidate = html.unescape(candidate)
+                      full = urljoin(final, candidate)
+                      parsed = urlparse(full)
+                      if parsed.netloc != urlparse(BASE).netloc:
+                          continue
+                      if not (parsed.path.startswith('/_app/') or parsed.path.startswith('/ctf/') or parsed.path.startswith('/api/')):
+                          continue
+                      normalized = parsed.path + (('?' + parsed.query) if parsed.query else '')
+                      if full not in seen and normalized not in discovered:
+                          discovered.add(normalized)
+                          queue.append(normalized)
+
+          (out / 'cookies.json').write_text(json.dumps([{'name': c.name, 'value': c.value, 'domain': c.domain, 'path': c.path} for c in jar], indent=2))
+          (out / 'seen.txt').write_text('\n'.join(sorted(seen)))
+          print(json.dumps({'username': username, 'register_final': final, 'challenge_final': final2, 'fetch_count': len(seen)}, indent=2))
           PY
-          while IFS= read -r asset; do
-            [ -z "$asset" ] && continue
-            safe=$(printf '%s' "$asset" | sed 's#[^A-Za-z0-9._-]#_#g')
-            curl -sS -L --compressed -D "out/asset_${safe}.headers" -o "out/asset_${safe}.body" "$base$asset" || true
-          done < out/assets.txt
-          tar -czf lit-probe.tar.gz out
+          tar -czf lit-auth-probe.tar.gz out
       - name: Upload probe artifact
         uses: actions/upload-artifact@v4
         with:
-          name: lit-probe
-          path: lit-probe.tar.gz
+          name: lit-auth-probe
+          path: lit-auth-probe.tar.gz
           if-no-files-found: error
           retention-days: 1
