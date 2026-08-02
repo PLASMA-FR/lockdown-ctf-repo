@@ -1,0 +1,299 @@
+{
+  "repos": {
+    "LIT-CTF-2021": {
+      "returncode": 0,
+      "stderr": "Cloning into '/tmp/lit-history/LIT-CTF-2021'...\n"
+    },
+    "LIT-CTF-2022": {
+      "returncode": 0,
+      "stderr": "Cloning into '/tmp/lit-history/LIT-CTF-2022'...\n"
+    },
+    "LIT-CTF-2023": {
+      "returncode": 0,
+      "stderr": "Cloning into '/tmp/lit-history/LIT-CTF-2023'...\n"
+    },
+    "LIT-CTF-2024": {
+      "returncode": 0,
+      "stderr": "Cloning into '/tmp/lit-history/LIT-CTF-2024'...\n"
+    },
+    "LIT-CTF-2025": {
+      "returncode": 128,
+      "stderr": "Cloning into '/tmp/lit-history/LIT-CTF-2025'...\nfatal: could not read Username for 'https://github.com': No such device or address\n"
+    }
+  },
+  "author_matches": [],
+  "crypto_random_matches": [
+    {
+      "path": "LIT-CTF-2021/pwn/crypto/crypto-fixed.c",
+      "matches": [
+        "108: \tsrand(time(0));"
+      ]
+    },
+    {
+      "path": "LIT-CTF-2021/pwn/crypto/crypto.c",
+      "matches": [
+        "108: \tsrand(time(0));"
+      ]
+    },
+    {
+      "path": "LIT-CTF-2021/crypto/Leftovers/Leftovers.py",
+      "matches": [
+        "6: random.seed(1337)",
+        "30: \tx = random.randint(1,4e10);"
+      ]
+    },
+    {
+      "path": "LIT-CTF-2021/crypto/Leftovers/solve.py",
+      "matches": [
+        "29: random.seed(1337)",
+        "36: \tx = random.randint(1,4e10);"
+      ]
+    },
+    {
+      "path": "LIT-CTF-2021/crypto/The Oracle's Prophecy/solve.py",
+      "matches": [
+        "34: \t\t# Yay P11[1] = IV[1] xor 16 xor P12[1]"
+      ]
+    },
+    {
+      "path": "LIT-CTF-2021/crypto/The Oracle's Prophecy/solve2.py",
+      "matches": [
+        "33: \t\t# Yay P11[1] = IV[1] xor 16 xor P12[1]"
+      ]
+    },
+    {
+      "path": "LIT-CTF-2021/crypto/The Oracle's Prophecy/the_oracles_prophecy.py",
+      "matches": [
+        "25:     def xorHex(self,a,b):",
+        "32:         prevXOR = iv;",
+        "35:             e = self.encryptSingleBlock(self.xorHex(curBlock,prevXOR));",
+        "37:             prevXOR = self.xorHex(curBlock,e);",
+        "42:         prevXOR = iv;",
+        "47:             p = self.xorHex(d,prevXOR);",
+        "49:             prevXOR = self.xorHex(curBlock,p);"
+      ]
+    },
+    {
+      "path": "LIT-CTF-2021/crypto/Merkle-Heavenwoman/merkle-heavenwoman.py",
+      "matches": [
+        "5: \tprivKey = [random.randint(1,4 ** n)];",
+        "7: \t\tprivKey.append(random.randint(2 * privKey[-1],4 ** (n + i)));",
+        "9: \tq = random.randint(privKey[-1] + 1,2 * privKey[-1]);",
+        "10: \tr = random.randint(privKey[-1] + 1,2 * privKey[-1]);"
+      ]
+    },
+    {
+      "path": "LIT-CTF-2021/crypto/Merkle-Heavenwoman/solve.py",
+      "matches": [
+        "9: xor_basis = [0] * D;",
+        "17: \t\t\tif(xor_basis[j] != 0):",
+        "18: \t\t\t\tpubKey[i] ^= xor_basis[j];",
+        "21: \t\t\t\txor_basis[j] = pubKey[i];",
+        "29: \t\tmsg ^= xor_basis[i];"
+      ]
+    },
+    {
+      "path": "LIT-CTF-2021/crypto/Scottish Flag/scottish_flag.py",
+      "matches": [
+        "33: a1 = random.randint(0,1000000000000000000);"
+      ]
+    },
+    {
+      "path": "LIT-CTF-2021/crypto/Filter Collector/filter_collector.py",
+      "matches": [
+        "19: \t\tpartitions.append(random.randint(0,tot));",
+        "33: \t\t\tpoly.append(random.randint(0,p - 1));"
+      ]
+    },
+    {
+      "path": "LIT-CTF-2021/crypto/treehash/treehash.py",
+      "matches": [
+        "14: w = randint(1, n)"
+      ]
+    },
+    {
+      "path": "LIT-CTF-2022/crypto/enigma2.0/solve.py",
+      "matches": [
+        "2: from mt19937predictor import MT19937Predictor",
+        "13: \t\t\tself.buffer = self.buffer | (self.generator.getrandbits(1024) << self.bitsLeft);",
+        "39: \t\t\txor_uwu = cur_uwu ^ next_uwu;",
+        "42: \t\t\trand_ik1 = xor_uwu ^ pt_ik1 ^ uwu[-1];",
+        "45: \t\tpredictor = MT19937Predictor()"
+      ]
+    },
+    {
+      "path": "LIT-CTF-2022/crypto/enigma2.0/enigma2.0.py",
+      "matches": [
+        "11: \t\t\tself.buffer = self.buffer + (random.getrandbits(1024) << self.bitsLeft);"
+      ]
+    },
+    {
+      "path": "LIT-CTF-2022/crypto/DynamicRSA/challenge/DynamicRSA.py",
+      "matches": [
+        "14: random.seed(e);",
+        "36:   test_e = nextprime(random.randint(1, 100000));"
+      ]
+    },
+    {
+      "path": "LIT-CTF-2022/crypto/DynamicRSA/solution/solve.py",
+      "matches": [
+        "21: random.seed(e);",
+        "56:   currentMod = nextprime(random.randint(1, 100000));"
+      ]
+    },
+    {
+      "path": "LIT-CTF-2022/crypto/Misery Straightener/challenge/generator.py",
+      "matches": [
+        "8: \t\trandom.seed(1337);",
+        "11: \t\tself.pool = [random.getrandbits(self.bits) for _ in range(13)];",
+        "12: \t\tself.randomConstant = random.getrandbits(self.bits);"
+      ]
+    },
+    {
+      "path": "LIT-CTF-2022/crypto/Misery Straightener/solution/solve.py",
+      "matches": [
+        "37: \t\trandom.seed(1337);",
+        "40: \t\tself.pool = [random.getrandbits(self.bits) for _ in range(13)];",
+        "41: \t\tself.randomConstant = random.getrandbits(self.bits);",
+        "48: \t\t# I can do this just by xor EASY",
+        "68: \t\trandom.seed(1337);",
+        "72: \t\ttmp = [random.getrandbits(self.bits) for _ in range(13)];",
+        "77: \t\ttmp = random.getrandbits(self.bits);"
+      ]
+    },
+    {
+      "path": "LIT-CTF-2022/crypto/usss/challenge/usss.py",
+      "matches": [
+        "39: \t\t\tuwu[i][j] = random.randint(0,p - 1);",
+        "46: \t\tpartitions.append(random.randint(0,tot));",
+        "70: randomPower = random.randint(10,1e18);"
+      ]
+    },
+    {
+      "path": "LIT-CTF-2023/crypto.txt",
+      "matches": [
+        "13: The Door to the Xord                           : w0152             : 1"
+      ]
+    },
+    {
+      "path": "LIT-CTF-2023/challenges/crypto/polypoint/encode.py",
+      "matches": [
+        "13:     poly.append(gen.randrange(pow(10, 11), pow(10, 12)))",
+        "16:     x = gen.randrange(pow(10, 11), pow(10, 12))"
+      ]
+    },
+    {
+      "path": "LIT-CTF-2023/challenges/crypto/thedoortothexord/desc.txt",
+      "matches": [
+        "1: You must solve this puzzle to meet the Xord, the Xor Lord. Wrap your flag with LITCTF{}.<br>Connect with <code>nc litctf.org 31771</code>"
+      ]
+    },
+    {
+      "path": "LIT-CTF-2023/challenges/crypto/thedoortothexord/s.py",
+      "matches": [
+        "10: def xor(x, y):",
+        "11: \t# the better way to xor strings",
+        "19: \tval = random.getrandbits(blen)",
+        "20: \tprint(xor(x, ltb(val)).hex())"
+      ]
+    },
+    {
+      "path": "LIT-CTF-2023/challenges/crypto/icecream/icecream.zip",
+      "matches": [
+        "17849: ��w�t�_�@\u0007ۮ�����#�\u000e^>Cݷd�P.S�y\u0016�>�ϖxOrR�&-lʾ�lz���Rh������@B\b{7�:��Z�>�"
+      ]
+    },
+    {
+      "path": "LIT-CTF-2023/challenges/crypto/yourdidit/yourdidit.py",
+      "matches": [
+        "48:     def xorHex(self,a,b):",
+        "60:         prevXOR = iv;",
+        "63:             e = self.encryptSingleBlock(self.xorHex(curBlock,prevXOR));",
+        "66:             prevXOR = self.YourDidItCalculator(curBlock);",
+        "71:         prevXOR = iv;",
+        "76:             p = self.xorHex(d,prevXOR);",
+        "79:             prevXOR = self.YourDidItCalculator(p);"
+      ]
+    },
+    {
+      "path": "LIT-CTF-2023/solutions/crypto/thedoortothexord/solve.py",
+      "matches": [
+        "29: def xor(x, y):"
+      ]
+    },
+    {
+      "path": "LIT-CTF-2024/pwn/w4dup2de/challenge/nsjail/configs/home-documents-with-xorg-no-net.cfg",
+      "matches": [
+        "3: name: \"documents-with-xorg\"",
+        "8: description: \"./nsjail --config configs/documents-with-xorg.cfg -- \\\\\""
+      ]
+    },
+    {
+      "path": "LIT-CTF-2024/pwn/infiniteecho/challenge/nsjail/configs/home-documents-with-xorg-no-net.cfg",
+      "matches": [
+        "3: name: \"documents-with-xorg\"",
+        "8: description: \"./nsjail --config configs/documents-with-xorg.cfg -- \\\\\""
+      ]
+    },
+    {
+      "path": "LIT-CTF-2024/pwn/recurse/challenge/nsjail/configs/home-documents-with-xorg-no-net.cfg",
+      "matches": [
+        "3: name: \"documents-with-xorg\"",
+        "8: description: \"./nsjail --config configs/documents-with-xorg.cfg -- \\\\\""
+      ]
+    },
+    {
+      "path": "LIT-CTF-2024/pwn/iloveseccomp/challenge/nsjail/configs/home-documents-with-xorg-no-net.cfg",
+      "matches": [
+        "3: name: \"documents-with-xorg\"",
+        "8: description: \"./nsjail --config configs/documents-with-xorg.cfg -- \\\\\""
+      ]
+    },
+    {
+      "path": "LIT-CTF-2024/pwn/funcpairing/challenge/nsjail/configs/home-documents-with-xorg-no-net.cfg",
+      "matches": [
+        "3: name: \"documents-with-xorg\"",
+        "8: description: \"./nsjail --config configs/documents-with-xorg.cfg -- \\\\\""
+      ]
+    },
+    {
+      "path": "LIT-CTF-2024/pwn/litarcade/challenge/main.c",
+      "matches": [
+        "478: \tsrand(time(0));"
+      ]
+    },
+    {
+      "path": "LIT-CTF-2024/pwn/litarcade/challenge/nsjail/configs/home-documents-with-xorg-no-net.cfg",
+      "matches": [
+        "3: name: \"documents-with-xorg\"",
+        "8: description: \"./nsjail --config configs/documents-with-xorg.cfg -- \\\\\""
+      ]
+    },
+    {
+      "path": "LIT-CTF-2024/crypto/simple-otp/solve.py",
+      "matches": [
+        "3: encoded_with_xor = b'\\x81Nx\\x9b\\xea)\\xe4\\x11\\xc5 e\\xbb\\xcdR\\xb7\\x8f:\\xf8\\x8bJ\\x15\\x0e.n\\\\-/4\\x91\\xdcN\\x8a'",
+        "5: random.seed(0)",
+        "6: key = random.randbytes(32)",
+        "8: assert len(key) == len(encoded_with_xor)",
+        "10: print(''.join(map(chr, (key[i] ^ encoded_with_xor[i] for i in range(len(key))))))"
+      ]
+    },
+    {
+      "path": "LIT-CTF-2024/crypto/simple-otp/player/main.py",
+      "matches": [
+        "3: encoded_with_xor = b'\\x81Nx\\x9b\\xea)\\xe4\\x11\\xc5 e\\xbb\\xcdR\\xb7\\x8f:\\xf8\\x8bJ\\x15\\x0e.n\\\\-/4\\x91\\xdcN\\x8a'",
+        "5: random.seed(0)",
+        "6: key = random.randbytes(32)"
+      ]
+    },
+    {
+      "path": "LIT-CTF-2024/player/crypto/simple-otp/main.py",
+      "matches": [
+        "3: encoded_with_xor = b'\\x81Nx\\x9b\\xea)\\xe4\\x11\\xc5 e\\xbb\\xcdR\\xb7\\x8f:\\xf8\\x8bJ\\x15\\x0e.n\\\\-/4\\x91\\xdcN\\x8a'",
+        "5: random.seed(0)",
+        "6: key = random.randbytes(32)"
+      ]
+    }
+  ]
+}
