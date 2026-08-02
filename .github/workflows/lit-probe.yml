@@ -23,16 +23,21 @@ jobs:
           from pathlib import Path
           from urllib.request import build_opener, HTTPCookieProcessor, Request
           from urllib.parse import urlencode, urljoin, urlparse
+          from urllib.error import HTTPError
           from http.cookiejar import CookieJar
-          import datetime, html, json, os, re, secrets, string
+          import datetime, html, json, re, secrets
 
           BASE = 'https://lit.lhsmathcs.org'
           out = Path('out')
           jar = CookieJar()
           opener = build_opener(HTTPCookieProcessor(jar))
-          opener.addheaders = [('User-Agent', 'Mozilla/5.0 CTF participant route client')]
+          opener.addheaders = [
+              ('User-Agent', 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/138 Safari/537.36'),
+              ('Accept', 'text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8'),
+              ('Accept-Language', 'en-US,en;q=0.9')
+          ]
 
-          username = 'plasma-' + datetime.datetime.now(datetime.timezone.utc).strftime('%m%d%H%M%S') + '-' + secrets.token_hex(3)
+          username = 'plasma' + datetime.datetime.now(datetime.timezone.utc).strftime('%m%d%H%M%S') + secrets.token_hex(2)
           password = 'Tmp!' + secrets.token_urlsafe(18)
           (out / 'credentials.json').write_text(json.dumps({'username': username, 'password': password}, indent=2))
 
@@ -50,12 +55,19 @@ jobs:
               req = Request(url, data=payload)
               if payload is not None:
                   req.add_header('Content-Type', 'application/x-www-form-urlencoded')
+                  req.add_header('Origin', BASE)
+                  req.add_header('Referer', url)
               try:
                   with opener.open(req, timeout=30) as r:
                       body = r.read()
                       final = r.geturl()
                       status = r.status
                       headers = dict(r.headers.items())
+              except HTTPError as e:
+                  body = e.read()
+                  final = e.geturl()
+                  status = e.code
+                  headers = dict(e.headers.items())
               except Exception as e:
                   body = repr(e).encode()
                   final = url
@@ -86,14 +98,14 @@ jobs:
           ]
           queue = list(seeds)
           discovered = set(queue)
-          max_fetches = 120
+          max_fetches = 150
           while queue and len(seen) < max_fetches:
               path = queue.pop(0)
               url = urljoin(BASE + '/', path)
               if url in seen:
                   continue
               seen.add(url)
-              final, status, body, headers = fetch(url)
+              final_url, fetch_status, body, headers = fetch(url)
               ctype = headers.get('Content-Type', '')
               text = body.decode('utf-8', 'replace')
               if 'text/html' in ctype or 'javascript' in ctype or path.endswith(('.js', '.json')):
@@ -108,7 +120,7 @@ jobs:
                       candidates.update(m.group(1) for m in re.finditer(pat, text))
                   for candidate in sorted(candidates):
                       candidate = html.unescape(candidate)
-                      full = urljoin(final, candidate)
+                      full = urljoin(final_url, candidate)
                       parsed = urlparse(full)
                       if parsed.netloc != urlparse(BASE).netloc:
                           continue
@@ -121,7 +133,7 @@ jobs:
 
           (out / 'cookies.json').write_text(json.dumps([{'name': c.name, 'value': c.value, 'domain': c.domain, 'path': c.path} for c in jar], indent=2))
           (out / 'seen.txt').write_text('\n'.join(sorted(seen)))
-          print(json.dumps({'username': username, 'register_final': final, 'challenge_final': final2, 'fetch_count': len(seen)}, indent=2))
+          print(json.dumps({'username': username, 'register_final': final, 'register_status': status, 'challenge_final': final2, 'challenge_status': status2, 'fetch_count': len(seen)}, indent=2))
           PY
           tar -czf lit-auth-probe.tar.gz out
       - name: Upload probe artifact
